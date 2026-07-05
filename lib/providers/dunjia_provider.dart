@@ -115,10 +115,17 @@ class DunjiaProvider extends ChangeNotifier {
 
   // 🌟 輔助方法 (從 HomePage 移過來)
   DateTime _getLocalStandardTime(double longitude) {
-    DateTime utcNow = DateTime.now().toUtc();
-    int timeZoneOffsetHours = (longitude / 15.0).round();
-    return utcNow.add(Duration(hours: timeZoneOffsetHours));
+    DateTime localNow = DateTime.now();  // 直接獲取本地時間
+    return DateTime(
+      localNow.year,
+      localNow.month,
+      localNow.day,
+      localNow.hour,
+      localNow.minute,
+      localNow.second,
+    );
   }
+
 
   DateTime _calculateTrueSolarTime(DateTime standardTime, double longitude) {
     double standardMeridian = (longitude / 15.0).round() * 15.0;

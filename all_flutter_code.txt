@@ -1,10 +1,205 @@
-﻿===== J:\Projects\hide_commander\lib\main.dart =====
-import 'package:flutter/material.dart';
+﻿===== J:\Projects\hide_commander\lib\data\constants.dart =====
+// lib/data/constants.dart
 
+// 洛書飛泊路徑 (陽遁順行)
+const List<int> luoShuPath = [5, 6, 7, 8, 9, 1, 2, 3, 4];
+
+// UI 顯示順序 (4, 離9, 坤2, 震3, 中5, 兌7, 艮8, 坎1, 乾6)
+const List<int> uiOrder = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+
+// 九神序列
+const List<String> godsYang = ['符', '蛇', '陰', '青', '虎', '玄', '雀', '天', '地'];
+const List<String> godsYin = ['符', '陰', '蛇', '青', '虎', '玄', '雀', '地', '天'];
+
+// 九星
+const List<String> starsList = ['蓬', '芮', '沖', '輔', '禽', '心', '柱', '任', '英'];
+
+// 八門 (含中門)
+const List<String> doorList = ['休', '死', '傷', '杜', '中', '開', '驚', '生', '景'];
+
+// 地盤三奇六儀順序 (戊己庚辛壬癸乙丙丁)
+const List<String> stems = ['戊', '己', '庚', '辛', '壬', '癸', '乙', '丙', '丁'];
+
+// 十天干
+const List<String> allHeavenlyStems = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+
+// 十二地支
+const List<String> earthlyBranches = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+
+// 六十甲子
+const List<String> sixtyJiaZi = [
+  '甲子', '乙丑', '丙寅', '丁卯', '戊辰', '己巳', '庚午', '辛未', '壬申', '癸酉',
+  '甲戌', '乙亥', '丙子', '丁丑', '戊寅', '己卯', '庚辰', '辛巳', '壬午', '癸未',
+  '甲申', '乙酉', '丙戌', '丁亥', '戊子', '己丑', '庚寅', '辛卯', '壬辰', '癸巳',
+  '甲午', '乙未', '丙申', '丁酉', '戊戌', '己亥', '庚子', '辛丑', '壬寅', '癸卯',
+  '甲辰', '乙巳', '丙午', '丁未', '戊申', '己酉', '庚戌', '辛亥', '壬子', '丑',
+  '甲寅', '乙卯', '丙辰', '丁巳', '戊午', '己未', '庚申', '辛酉', '壬戌', '癸亥',
+];
+
+// 天干五行屬性
+const Map<String, String> stemWuXing = {
+  '甲': '木', '乙': '木',
+  '丙': '火', '丁': '火',
+  '戊': '土', '己': '土',
+  '庚': '金', '辛': '金',
+  '壬': '水', '癸': '水',
+};
+
+// 旬首對應六儀 (甲子戊, 甲戌己...)
+const List<String> xunYiMap = ['戊', '己', '庚', '辛', '壬', ''];
+===== J:\Projects\hide_commander\lib\data\divination_tables.dart =====
+// lib/data/divination_tables.dart
+
+// ========================================
+// 六親查表
+// ========================================
+
+/// 九星六親表 (值符宮用)
+const List<List<String>> starLiuQinTable = [
+  ['父母', '官鬼', '妻財', '子孫', '兄弟'],
+  ['妻財', '子孫', '兄弟', '父母', '官鬼'],
+  ['兄弟', '父母', '官鬼', '妻財', '子孫'],
+  ['兄弟', '父母', '官鬼', '妻財', '子孫'],
+  ['妻財', '子孫', '兄弟', '父母', '官鬼'],
+  ['官鬼', '妻財', '子孫', '兄弟', '父母'],
+  ['官鬼', '妻財', '子孫', '兄弟', '父母'],
+  ['妻財', '子孫', '兄弟', '父母', '官鬼'],
+  ['子孫', '兄弟', '父母', '官鬼', '妻財'],
+];
+
+/// 其他宮位九星六親表
+const List<List<String>> otherPalaceStarLiuQinTable = [
+  ['兄弟', '妻財', '父母', '父母', '妻財', '子孫', '子孫', '妻財', '官鬼'],
+  ['官鬼', '兄弟', '妻財', '妻財', '兄弟', '父母', '父母', '兄弟', '子孫'],
+  ['子孫', '官鬼', '兄弟', '兄弟', '官鬼', '妻財', '妻財', '官鬼', '父母'],
+  ['子孫', '官鬼', '兄弟', '兄弟', '官鬼', '妻財', '妻財', '官鬼', '父母'],
+  ['官鬼', '兄弟', '妻財', '妻財', '兄弟', '父母', '父母', '兄弟', '子孫'],
+  ['父母', '子孫', '官鬼', '官鬼', '子孫', '兄弟', '兄弟', '子孫', '妻財'],
+  ['父母', '子孫', '官鬼', '官鬼', '子孫', '兄弟', '兄弟', '子孫', '妻財'],
+  ['官鬼', '兄弟', '妻財', '妻財', '兄弟', '父母', '父母', '兄弟', '子孫'],
+  ['妻財', '父母', '子孫', '子孫', '父母', '官鬼', '官鬼', '父母', '兄弟'],
+];
+
+/// 星對宮位六親表
+const List<List<String>> starToPalaceLiuQinTable = [
+  ['兄弟', '妻財', '父母', '父母', '妻財', '子孫', '子孫', '妻財', '官鬼'],
+  ['官鬼', '兄弟', '妻財', '妻財', '兄弟', '父母', '父母', '兄弟', '子孫'],
+  ['子孫', '官鬼', '兄弟', '兄弟', '官鬼', '妻財', '妻財', '官鬼', '父母'],
+  ['子孫', '官鬼', '兄弟', '兄弟', '官鬼', '妻財', '妻財', '官鬼', '父母'],
+  ['官鬼', '兄弟', '妻財', '妻財', '兄弟', '父母', '父母', '兄弟', '子孫'],
+  ['父母', '子孫', '官鬼', '官鬼', '子孫', '兄弟', '兄弟', '子孫', '妻財'],
+  ['父母', '子孫', '官鬼', '官鬼', '子孫', '兄弟', '兄弟', '子孫', '妻財'],
+  ['官鬼', '兄弟', '妻財', '妻財', '兄弟', '父母', '父母', '兄弟', '子孫'],
+  ['妻財', '父母', '子孫', '子孫', '父母', '官鬼', '官鬼', '父母', '兄弟'],
+];
+
+/// 九神六親表
+const List<List<String>> godLiuQinTable = [
+  ['兄弟', '父母', '官鬼', '妻財', '子孫'], // 符
+  ['妻財', '子孫', '兄弟', '父母', '官鬼'], // 蛇
+  ['父母', '官鬼', '妻財', '子孫', '兄弟'], // 陰
+  ['兄弟', '父母', '官鬼', '妻財', '子孫'], // 青
+  ['官鬼', '妻財', '子孫', '兄弟', '父母'], // 虎
+  ['父母', '官鬼', '妻財', '子孫', '兄弟'], // 玄
+  ['子孫', '兄弟', '父母', '官鬼', '妻財'], // 雀
+  ['官鬼', '妻財', '子孫', '兄弟', '父母'], // 天
+  ['子孫', '兄弟', '父母', '官鬼', '妻財'], // 地
+];
+
+/// 引干六親表
+const List<List<String>> yinGanLiuQinTable = [
+  ['兄弟', '子孫', '妻財', '官鬼', '父母'],
+  ['父母', '兄弟', '子孫', '妻財', '官鬼'],
+  ['官鬼', '父母', '兄弟', '子孫', '妻財'],
+  ['妻財', '官鬼', '父母', '兄弟', '子孫'],
+  ['子孫', '妻財', '官鬼', '父母', '兄弟'],
+];
+
+// ========================================
+// 歸藏查表
+// ========================================
+
+/// 歸藏表一：宮卦 + 門 → 卦象
+const Map<String, Map<String, String>> guicangTable1 = {
+  '坎': {'休': '艮', '死': '離', '傷': '巽', '杜': '乾', '中': '坎', '開': '坤', '驚': '震', '生': '坎', '景': '兌'},
+  '坤': {'休': '巽', '死': '乾', '傷': '艮', '杜': '離', '中': '坤', '開': '坎', '驚': '兌', '生': '坤', '景': '震'},
+  '震': {'休': '乾', '死': '巽', '傷': '離', '杜': '艮', '中': '震', '開': '兌', '驚': '坎', '生': '震', '景': '坤'},
+  '巽': {'休': '坤', '死': '震', '傷': '坎', '杜': '兌', '中': '巽', '開': '艮', '驚': '離', '生': '巽', '景': '乾'},
+  '中': {'休': '巽', '死': '乾', '傷': '艮', '杜': '離', '中': '坤', '開': '坎', '驚': '兌', '生': '坤', '景': '震'},
+  '乾': {'休': '震', '死': '坤', '傷': '兌', '杜': '坎', '中': '乾', '開': '離', '驚': '艮', '生': '乾', '景': '巽'},
+  '兌': {'休': '離', '死': '艮', '傷': '乾', '杜': '巽', '中': '兌', '開': '震', '驚': '坤', '生': '兌', '景': '坎'},
+  '艮': {'休': '坎', '死': '兌', '傷': '坤', '杜': '震', '中': '艮', '開': '巽', '驚': '乾', '生': '艮', '景': '離'},
+  '離': {'休': '兌', '死': '坎', '傷': '震', '杜': '坤', '中': '離', '開': '乾', '驚': '巽', '生': '離', '景': '艮'},
+};
+
+/// 歸藏表二：卦象 + 旺衰 → 文字
+const List<List<String>> guicangTable2 = [
+  ['智慧', '沉思', '困惑', '詭詐', '欺騙'], // 坎
+  ['慈愛', '忠厚', '憨實', '遲鈍', '弱智'], // 坤
+  ['迅猛', '捷疾', '速應', '碰撞', '失控'], // 震
+  ['空靈', '飄逸', '美貌', '粉飾', '爭諉'], // 巽
+  ['神祕', '冥引', '律令', '反思', '叛逆'], // 乾 (注意順序需對應 _getGuaXiangIndex)
+  ['絕色', '迷魅', '妝容', '瑕疵', '膺品'], // 兌
+  ['穩重', '內歛', '自律', '僵化', '死硬'], // 艮
+  ['文明', '美麗', '喜悅', '興奮', '暴躁'], // 離
+];
+
+// ========================================
+// 強弱與光譜查表
+// ========================================
+
+/// 強弱查表 (九星 vs 日支分組)
+const List<List<String>> qiangRuoTable = [
+  ['奮進', '冒險', '貪婪', '勇敢', '盜賊'], // 蓬
+  ['弱化', '疾病', '養育', '兄弟', '修道'], // 芮
+  ['衝擊', '穿突', '鍛練', '爭鬥', '煩躁'], // 沖
+  ['文化', '優雅', '學習', '寡斷', '虛名'], // 輔
+  ['保守', '失能', '權勢', '平庸', '中正'], // 禽
+  ['教條', '守舊', '沉迷', '信仰', '主義'], // 心
+  ['堅持', '耗損', '爭奪', '不移', '正軌'], // 柱
+  ['散財', '拮据', '結夥', '施捨', '承當'], // 任
+  ['敗家', '熱絡', '顯耀', '舖張', '禮貌'], // 英
+];
+
+/// 天干+日支 光譜表
+const List<List<String>> tianGanRiZhiTable = [
+  ['尊貴', '掌權', '首領', '迫害', '剛愎'], // 甲
+  ['藝術', '醫藥', '柔和', '做作', '攀附'], // 乙
+  ['私通', '權威', '名望', '曖昧', '顯眼'], // 丙
+  ['陷害', '才華', '技術', '計', '機巧'], // 丁
+  ['迂腐', '愚昧', '雄厚', '突出', '積累'], // 戊
+  ['自閉', '阻礙', '謀略', '心機', '細心'], // 己
+  ['把守', '阻擋', '斬殺', '喝令', '領軍'], // 庚
+  ['自律', '挑剔', '淘汰', '潔淨', '珠寶'], // 辛
+  ['收束', '流變', '分枝', '主流', '紊亂'], // 壬
+  ['境界', '浸潤', '停滯', '玄炁', '污濁'], //
+];
+
+/// 門+日支 光譜表
+const List<List<String>> menRiZhiTable = [
+  ['優雅', '閒逸', '平和', '頹廢', '懶散'], // 休
+  ['憂懼', '僵死', '震懾', '恐嚇', '威脅'], // 死
+  ['損失', '傷逃', '潰敗', '掠奪', '攻取'], // 傷
+  ['秘技', '遮掩', '隱藏', '寶藏', '沉沒'], // 杜
+  ['平衡', '守成', '圍困', '樞鈕', '玄關'], // 中
+  ['解散', '廣闊', '展開', '缺漏', '通道'], // 開
+  ['糾紛', '鬥訟', '炫目', '吵鬧', '吸引'], // 驚
+  ['多產', '虛浮', '泛濫', '漫延', '生旺'], // 生
+  ['亮麗', '招引', '公開', '自曝', '舉報'], // 景
+];
+===== J:\Projects\hide_commander\lib\main.dart =====
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart'; // 🌟 新增
 import 'pages/home_page.dart';
+import 'providers/dunjia_provider.dart'; // 🌟 新增
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider( // 🌟 新增：提供 Provider
+      create: (context) => DunjiaProvider()..init(), //  初始化並載入數據
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -13,7 +208,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '大羅穹洞',
+      title: '神雷遁甲',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -181,223 +376,30 @@ class LocationModel {
 ===== J:\Projects\hide_commander\lib\pages\home_page.dart =====
 // lib/pages/home_page.dart
 import 'package:flutter/material.dart';
-import '../models/astro_result_model.dart';
-import '../models/dunjia_result_model.dart';
-import '../models/location_model.dart';
-import '../services/astro_calculator_service.dart';
-import '../services/dunjia_calculator.dart';
-import '../services/solar_term_calculator.dart';
-import '../services/storage_service.dart';
+import 'package:provider/provider.dart';
+import '../providers/dunjia_provider.dart';
 import '../widgets/dunjia_single_cell.dart';
 import '../widgets/location_selector.dart';
+import '../services/astro_calculator_service.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  LocationModel? _currentLocation;
-
-  // 🌟 標準時間（該地點的時區時間，即用戶看到的時鐘時間）
-  DateTime _standardTime = DateTime.now();
-
-  // 🌟 真太陽時（用於排盤計算）
-  DateTime _trueSolarTime = DateTime.now();
-
-  AstroResultModel? _result;
-  bool _isLoading = false;
-
-  //  遁甲排盤數據
-  List<DunjiaCellModel> _dunjiaCells = [];
-  String _currentJuName = '陽遁一局';
-
-  @override
-  void initState() {
-    super.initState();
-    _loadInitialDataAndCalculate();
-  }
-
-  // 🌟 根據太陽黃經更新遁甲盤
-  void _updateDunjiaBoardByLongitude(double longitude) {
-    var juInfo = SolarTermCalculator.calculateJuByLongitude(longitude);
-    setState(() {
-      double moonLon = 0.0;
-      double mcLon = 0.0;
-      String timeGanZhi = '甲子';
-
-      if (_result != null) {
-        moonLon = _result!.planetaryLongitudes['月亮：'] ?? 0.0;
-        mcLon = _result!.planetaryLongitudes['天頂：'] ?? 0.0;
-
-        if (_result!.fourPillars.length >= 4) {
-          timeGanZhi = _result!.fourPillars.substring(
-            _result!.fourPillars.length - 2,
-          );
-        }
-      }
-
-      _dunjiaCells = DunjiaCalculator.generateBoard(
-        isYangDun: juInfo['isYangDun'],
-        juNumber: juInfo['juNumber'],
-        timeGanZhi: timeGanZhi,
-        dayGanZhi: _result != null && _result!.fourPillars.split(' ').length > 2
-            ? _result!.fourPillars.split(' ')[2]
-            : '甲子',
-        moonLongitude: moonLon,
-        midheavenLongitude: mcLon,
-        solarLongitude: longitude,
-      );
-
-      _currentJuName =
-          '${juInfo['isYangDun'] ? "陽遁" : "陰遁"}${juInfo['juNumber']}局 (${juInfo['termName']})';
-    });
-  }
-
-  Future<void> _loadInitialDataAndCalculate() async {
-    LocationModel lastLoc = await StorageService.getLastLocation();
-
-    setState(() {
-      _currentLocation = lastLoc;
-      // 🌟 計算該地點的標準時間（考慮時區）
-      _standardTime = _getLocalStandardTime(lastLoc.longitude);
-      // 🌟 計算真太陽時
-      _trueSolarTime = _calculateTrueSolarTime(
-        _standardTime,
-        lastLoc.longitude,
-      );
-    });
-
-    _calculateAstro();
-  }
-
-  //  新增：根據經度獲取該地點的標準時間（考慮時區）
-  DateTime _getLocalStandardTime(double longitude) {
-    DateTime utcNow = DateTime.now().toUtc();
-    int timeZoneOffsetHours = (longitude / 15.0).round();
-    return utcNow.add(Duration(hours: timeZoneOffsetHours));
-  }
-
-  //  計算真太陽時（經度修正 + 均時差）
-  DateTime _calculateTrueSolarTime(DateTime standardTime, double longitude) {
-    double standardMeridian = (longitude / 15.0).round() * 15.0;
-    double longitudeDiff = longitude - standardMeridian;
-    int longitudeOffsetMinutes = (longitudeDiff * 4).round();
-
-    double eotMinutes = AstroCalculatorService.getEquationOfTime(
-      standardTime.toUtc(),
-    );
-
-    return standardTime.add(
-      Duration(minutes: longitudeOffsetMinutes + eotMinutes.round()),
-    );
-  }
-
-  void _onLocationSelected(LocationModel loc) {
-    setState(() {
-      _currentLocation = loc;
-      _standardTime = _getLocalStandardTime(loc.longitude);
-      _trueSolarTime = _calculateTrueSolarTime(_standardTime, loc.longitude);
-    });
-    _calculateAstro();
-  }
-
-  void _onTimeSelected(DateTime time) {
-    setState(() {
-      _standardTime = time;
-      if (_currentLocation != null) {
-        _trueSolarTime = _calculateTrueSolarTime(
-          _standardTime,
-          _currentLocation!.longitude,
-        );
-      }
-    });
-    _calculateAstro();
-  }
-
-  void _useCurrentTime() {
-    if (_currentLocation == null) return;
-    setState(() {
-      _standardTime = _getLocalStandardTime(_currentLocation!.longitude);
-      _trueSolarTime = _calculateTrueSolarTime(
-        _standardTime,
-        _currentLocation!.longitude,
-      );
-    });
-    _calculateAstro();
-  }
-
-  Future<void> _calculateAstro() async {
-    if (_currentLocation == null) return;
-    setState(() => _isLoading = true);
-    try {
-      AstroResultModel result = await AstroCalculatorService.calculate(
-        dateTime: _trueSolarTime,
-        location: _currentLocation!,
-      );
-      if (mounted) {
-        setState(() {
-          _result = result;
-          _isLoading = false;
-        });
-        double solarLon = _result!.planetaryLongitudes['太陽：'] ?? 0;
-        _updateDunjiaBoardByLongitude(solarLon);
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() => _isLoading = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('計算錯誤：$e')));
-      }
-    }
-  }
-
-  Future<void> _pickDate() async {
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: _standardTime,
-      firstDate: DateTime(1900),
-      lastDate: DateTime(2100),
-    );
-    if (picked != null) {
-      final newTime = DateTime(
-        picked.year,
-        picked.month,
-        picked.day,
-        _standardTime.hour,
-        _standardTime.minute,
-      );
-      _onTimeSelected(newTime);
-    }
-  }
-
-  Future<void> _pickTime() async {
-    final TimeOfDay? picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(_standardTime),
-    );
-    if (picked != null) {
-      final newTime = DateTime(
-        _standardTime.year,
-        _standardTime.month,
-        _standardTime.day,
-        picked.hour,
-        picked.minute,
-      );
-      _onTimeSelected(newTime);
-    }
-  }
-
-  String _formatDateTime(DateTime dt) {
-    return '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')} ${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final provider = context.watch<DunjiaProvider>();
     final bottomPadding = MediaQuery.of(context).padding.bottom;
+    final screenWidth = MediaQuery.of(context).size.width;
+    // 🌟 區分手機、平板、網頁
+    final isWeb = screenWidth > 900; // 只有真正的大螢幕才視為網頁
+    final isTablet = screenWidth > 600 && screenWidth <= 900;
+    final maxWidth =
+    isWeb ? 900.0 : (isTablet ? screenWidth - 32 : double.infinity);
+    final gridWidth =
+    isWeb ? 900.0 - 32 : (isTablet ? screenWidth - 32 : screenWidth - 32);
+    final cellWidth = (gridWidth - 8) / 3;
+    final cellHeight = cellWidth / 0.8;
+    final gridHeight = cellHeight * 3 + 8;
 
     return Scaffold(
       appBar: AppBar(
@@ -406,171 +408,172 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         leading: IconButton(
           icon: const Icon(Icons.calendar_today),
-          onPressed: _pickDate,
+          onPressed: () => _pickDate(context, provider),
         ),
         actions: [
-          IconButton(icon: const Icon(Icons.access_time), onPressed: _pickTime),
+          IconButton(
+            icon: const Icon(Icons.access_time),
+            onPressed: () => _pickTime(context, provider),
+          ),
         ],
       ),
-
-      // 🌟 關鍵修改：使用 Center 和 ConstrainedBox 限制最大寬度，模仿手機版面
       body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: 600, // 限制最大寬度為 600，兩側會自動留白
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            16.0,
+            16.0,
+            16.0,
+            16.0 + bottomPadding + 30.0,
           ),
-          // 🌟 使用 LayoutBuilder 取得「限制後的實際寬度」，解決九宮格在電腦上過大的 Bug
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final actualWidth = constraints.maxWidth;
-
-              // 使用 actualWidth 來計算九宮格，而不是螢幕全寬
-              final gridWidth = actualWidth - 32;
-              final cellWidth = (gridWidth - 8) / 3;
-              final cellHeight = cellWidth / 0.8;
-              final gridHeight = cellHeight * 3 + 8;
-
-              return SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  16.0,
-                  16.0,
-                  16.0,
-                  16.0 + bottomPadding + 30.0,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  '1. 選擇地點',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      '1. 選擇地點',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 8),
-                    LocationSelector(onLocationSelected: _onLocationSelected),
-                    const SizedBox(height: 24),
-                    const Text(
-                      '2. 選擇時間',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 8),
+                const SizedBox(height: 8),
+                LocationSelector(
+                  onLocationSelected: provider.onLocationSelected,
+                ),
+                const SizedBox(height: 24),
+                const Text(
+                  '2. 選擇時間',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
 
-                    Card(
-                      elevation: 2,
-                      child: Padding(
-                        padding: const EdgeInsets.all(12.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '標準時間：',
-                              style: TextStyle(fontWeight: FontWeight.w500),
-                            ),
-                            const SizedBox(width: 16),
-                            Text(
-                              _formatDateTime(_standardTime),
-                              style: const TextStyle(
-                                color: Colors.blue,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ],
+                Card(
+                  elevation: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        const Text(
+                          '標準時間：',
+                          style: TextStyle(fontWeight: FontWeight.w500),
                         ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: _useCurrentTime,
-                        icon: const Icon(Icons.access_time_filled, size: 20),
-                        label: const Text('使用當前時間並重新排盤'),
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          foregroundColor: Colors.blueAccent,
-                          side: const BorderSide(color: Colors.blueAccent, width: 1.5),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 32),
-                    if (_isLoading)
-                      Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: Column(
-                            children: const [
-                              CircularProgressIndicator(),
-                              SizedBox(height: 10),
-                              Text('正在推演天機...', style: TextStyle(color: Colors.grey)),
-                            ],
+                        const SizedBox(width: 16),
+                        Text(
+                          provider.formatDateTime(provider.standardTime),
+                          style: const TextStyle(
+                            color: Colors.blue,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
                           ),
                         ),
-                      ),
-
-                    // 🌟 排盤結果卡片
-                    if (_result != null && !_isLoading) ...[
-                      const Divider(),
-                      const SizedBox(height: 16),
-                      _buildResultCard(),
-                    ],
-
-                    const SizedBox(height: 32),
-                    const Divider(),
-                    const SizedBox(height: 16),
-                    const Text(
-                      '3. 遁甲九宮格：',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      ],
                     ),
-                    const SizedBox(height: 10),
+                  ),
+                ),
 
-                    // 局數顯示
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: Colors.amber[50],
-                        border: Border.all(color: Colors.amber),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        _currentJuName,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.brown,
-                        ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: provider.useCurrentTime,
+                    icon: const Icon(Icons.access_time_filled, size: 20),
+                    label: const Text('使用當前時間並重新排盤'),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      foregroundColor: Colors.blueAccent,
+                      side: const BorderSide(
+                        color: Colors.blueAccent,
+                        width: 1.5,
                       ),
                     ),
-                    const SizedBox(height: 16),
-
-                    // 農曆、四柱、旬空
-                    if (_result != null && !_isLoading) ...[
-                      _buildResultItem('農曆：', _result!.lunarDate),
-                      _buildResultItem(
-                        '四柱八字：',
-                        _result!.fourPillars,
-                        isHighlight: true,
+                  ),
+                ),
+                const SizedBox(height: 32),
+                if (provider.isLoading)
+                  const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(20.0),
+                      child: Column(
+                        children: [
+                          CircularProgressIndicator(),
+                          SizedBox(height: 10),
+                          Text(
+                            '正在推演天機...',
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                        ],
                       ),
-                      _buildResultItem(
-                        '時柱旬空：',
-                        _calculateShenShaInfo(_result!.fourPillars),
-                        isHighlight: true,
-                      ),
-                      const SizedBox(height: 16),
-                    ],
+                    ),
+                  ),
 
-                    // 九宮格
-                    InteractiveViewer(
-                      boundaryMargin: EdgeInsets.all(20),
+                if (provider.result != null && !provider.isLoading) ...[
+                  const Divider(),
+                  const SizedBox(height: 16),
+                  _buildResultCard(provider),
+                ],
+
+                const SizedBox(height: 32),
+                const Divider(),
+                const SizedBox(height: 16),
+                const Text(
+                  '3. 遁甲九宮格：',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 10),
+
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.amber[50],
+                    border: Border.all(color: Colors.amber),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    provider.currentJuName,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.brown,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                if (provider.result != null && !provider.isLoading) ...[
+                  _buildResultItem('農曆：', provider.result!.lunarDate),
+                  _buildResultItem(
+                    '四柱八字：',
+                    provider.result!.fourPillars,
+                    isHighlight: true,
+                  ),
+                  _buildResultItem(
+                    '時柱旬空：',
+                    _calculateShenShaInfo(provider.result!.fourPillars),
+                    isHighlight: true,
+                  ),
+                  const SizedBox(height: 16),
+                ],
+
+                // 🌟 使用 LayoutBuilder 確保正確佈局
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final availableWidth = constraints.maxWidth;
+                    final cellWidth = (availableWidth - 8) / 3;
+                    final cellHeight = cellWidth / 0.8;
+                    final totalHeight = cellHeight * 3 + 8;
+
+                    return InteractiveViewer(
+                      boundaryMargin: const EdgeInsets.all(20),
                       minScale: 0.5,
                       maxScale: 3.0,
                       child: SizedBox(
-                        height: gridHeight,
+                        height: totalHeight,
                         child: GridView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,
                             childAspectRatio: 0.8,
                             crossAxisSpacing: 4,
@@ -578,31 +581,71 @@ class _HomePageState extends State<HomePage> {
                           ),
                           itemCount: 9,
                           itemBuilder: (context, index) {
-                            return DunjiaSingleCell(cell: _dunjiaCells[index]);
+                            return DunjiaSingleCell(
+                              cell: provider.dunjiaCells[index],
+                            );
                           },
                         ),
                       ),
-                    ),
-
-                    // 行星占斷列表
-                    if (_result != null && !_isLoading) ...[
-                      const SizedBox(height: 20),
-                      _buildPlanetDivinationList(_result!.fourPillars),
-                    ],
-
-                    const SizedBox(height: 20),
-                  ],
+                    );
+                  },
                 ),
-              );
-            },
+
+                if (provider.result != null && !provider.isLoading) ...[
+                  SizedBox(height: isTablet ? 12.0 : 20.0), // 🌟 平板減少間距
+                  _buildPlanetDivinationList(provider.result!.fourPillars),
+                ],
+
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  // 🌟 修改後的結果卡片：移除了農曆、四柱、旬空
-  Widget _buildResultCard() {
+  // ========================================
+  // 🌟 輔助方法（定義在類內部，build 方法之外）
+  // ========================================
+
+  Future<void> _pickDate(BuildContext context, DunjiaProvider provider) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: provider.standardTime,
+      firstDate: DateTime(1900),
+      lastDate: DateTime(2100),
+    );
+    if (picked != null) {
+      final newTime = DateTime(
+        picked.year,
+        picked.month,
+        picked.day,
+        provider.standardTime.hour,
+        provider.standardTime.minute,
+      );
+      provider.onTimeSelected(newTime);
+    }
+  }
+
+  Future<void> _pickTime(BuildContext context, DunjiaProvider provider) async {
+    final TimeOfDay? picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(provider.standardTime),
+    );
+    if (picked != null) {
+      final newTime = DateTime(
+        provider.standardTime.year,
+        provider.standardTime.month,
+        provider.standardTime.day,
+        picked.hour,
+        picked.minute,
+      );
+      provider.onTimeSelected(newTime);
+    }
+  }
+
+  Widget _buildResultCard(DunjiaProvider provider) {
     return Card(
       elevation: 4,
       child: Padding(
@@ -616,11 +659,11 @@ class _HomePageState extends State<HomePage> {
             ),
             const Divider(),
             const SizedBox(height: 8),
-            // 只保留真太陽時
-            _buildResultItem('1. 真太陽時：', _formatDateTime(_trueSolarTime)),
-
+            _buildResultItem(
+              '1. 真太陽時：',
+              provider.formatDateTime(provider.trueSolarTime),
+            ),
             const SizedBox(height: 16),
-            // 編號改為 2
             const Text(
               '2. 行星黃經與星座:',
               style: TextStyle(fontWeight: FontWeight.bold),
@@ -661,55 +704,67 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
             const Divider(height: 1),
-            ..._result!.planetaryLongitudes.entries.map(
-              (e) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: Text(
+            ...provider.result!.planetaryLongitudes.entries.map(
+                  (e) {
+                // 🌟 判斷是否逆行
+                    bool isRetro = AstroCalculatorService.isRetrograde(
                         e.key,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.blue.shade50,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
+                        provider.standardTime, // 直接傳入本地時間
+                        provider.currentLocation?.longitude ?? 120.0 // 新增：傳入經度
+                    );
+
+                // 🌟 組合顯示文字，如果逆行就加上 "(逆)"
+                String planetName = e.key;
+                if (isRetro) {
+                  planetName = '${e.key} (逆)';
+                }
+
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
                         child: Text(
-                          AstroCalculatorService.getZodiacSign(e.value),
-                          style: const TextStyle(
-                            color: Colors.blueAccent,
-                            fontWeight: FontWeight.bold,
+                          planetName,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
                             fontSize: 15,
+                            // 🌟 逆行的行星用紅色顯示
+                            color: isRetro ? Colors.redAccent : Colors.black,
                           ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      flex: 2,
-                      child: Text(
-                        '${e.value.toStringAsFixed(2)}°',
-                        style: const TextStyle(
-                          color: Colors.grey,
-                          fontSize: 13,
+                      Expanded(
+                        flex: 3,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            // 🌟 逆行時背景換成淡紅色
+                            color: isRetro ? Colors.red.shade50 : Colors.blue.shade50,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            AstroCalculatorService.getZodiacSign(e.value),
+                            style: TextStyle(
+                              color: isRetro ? Colors.redAccent : Colors.blueAccent,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                            '${e.value.toStringAsFixed(2)}°',
+                            style: const TextStyle(color: Colors.grey, fontSize: 13)
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ],
         ),
@@ -718,17 +773,17 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildResultItem(
-    String label,
-    String value, {
-    bool isHighlight = false,
-  }) {
+      String label,
+      String value, {
+        bool isHighlight = false,
+      }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 120, //  稍微縮短寬度，讓版面更緊湊
+            width: 120,
             child: Text(
               label,
               style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 15),
@@ -765,66 +820,12 @@ class _HomePageState extends State<HomePage> {
 
   String _getXunShouAndYi(String ganZhi) {
     const List<String> _sixtyJiaZi = [
-      '甲子',
-      '乙丑',
-      '丙寅',
-      '丁卯',
-      '戊辰',
-      '己巳',
-      '庚午',
-      '辛未',
-      '壬申',
-      '癸酉',
-      '甲戌',
-      '乙亥',
-      '丙子',
-      '丁丑',
-      '戊寅',
-      '己卯',
-      '庚辰',
-      '辛巳',
-      '壬午',
-      '癸未',
-      '甲申',
-      '乙酉',
-      '丙戌',
-      '丁亥',
-      '戊子',
-      '己丑',
-      '庚寅',
-      '辛卯',
-      '壬辰',
-      '癸巳',
-      '甲午',
-      '乙未',
-      '丙申',
-      '丁酉',
-      '戊戌',
-      '己亥',
-      '庚子',
-      '辛丑',
-      '壬寅',
-      '癸卯',
-      '甲辰',
-      '乙巳',
-      '丙午',
-      '丁未',
-      '戊申',
-      '己酉',
-      '庚戌',
-      '辛亥',
-      '壬子',
-      '癸丑',
-      '甲寅',
-      '乙卯',
-      '丙辰',
-      '丁巳',
-      '戊午',
-      '己未',
-      '庚申',
-      '辛酉',
-      '壬戌',
-      '癸亥',
+      '甲子', '乙丑', '丙寅', '丁卯', '戊辰', '己巳', '庚午', '辛未', '壬申', '癸酉',
+      '甲戌', '乙亥', '丙子', '丁丑', '戊寅', '己卯', '庚辰', '辛巳', '壬午', '癸未',
+      '甲申', '乙酉', '丙戌', '丁亥', '戊子', '己丑', '庚寅', '辛卯', '壬辰', '癸巳',
+      '甲午', '乙未', '丙申', '丁酉', '戊戌', '己亥', '庚子', '辛丑', '壬寅', '癸卯',
+      '甲辰', '乙巳', '丙午', '丁未', '戊申', '己酉', '庚戌', '辛亥', '壬子', '癸丑',
+      '甲寅', '乙卯', '丙辰', '丁巳', '戊午', '己未', '庚申', '辛酉', '壬戌', '癸亥',
     ];
     const List<String> _liuYi = ['戊', '己', '庚', '辛', '壬', '癸'];
     int idx = _sixtyJiaZi.indexOf(ganZhi);
@@ -837,80 +838,15 @@ class _HomePageState extends State<HomePage> {
 
   String _getKongWang(String ganZhi) {
     const List<String> _sixtyJiaZi = [
-      '甲子',
-      '乙丑',
-      '丙寅',
-      '丁卯',
-      '戊辰',
-      '己巳',
-      '庚午',
-      '辛未',
-      '壬申',
-      '癸酉',
-      '甲戌',
-      '乙亥',
-      '丙子',
-      '丁丑',
-      '戊寅',
-      '己卯',
-      '庚辰',
-      '辛巳',
-      '壬午',
-      '癸未',
-      '甲申',
-      '乙酉',
-      '丙戌',
-      '丁亥',
-      '戊子',
-      '己丑',
-      '庚寅',
-      '辛卯',
-      '壬辰',
-      '癸巳',
-      '甲午',
-      '乙未',
-      '丙申',
-      '丁酉',
-      '戊戌',
-      '己亥',
-      '庚子',
-      '辛丑',
-      '壬寅',
-      '癸卯',
-      '甲辰',
-      '乙巳',
-      '丙午',
-      '丁未',
-      '戊申',
-      '己酉',
-      '庚戌',
-      '辛亥',
-      '壬子',
-      '癸丑',
-      '甲寅',
-      '乙卯',
-      '丙辰',
-      '丁巳',
-      '戊午',
-      '己未',
-      '庚申',
-      '辛酉',
-      '壬戌',
-      '癸亥',
+      '甲子', '乙丑', '丙寅', '丁卯', '戊辰', '己巳', '庚午', '辛未', '壬申', '癸酉',
+      '甲戌', '乙亥', '丙子', '丁丑', '戊寅', '己卯', '庚辰', '辛巳', '壬午', '癸未',
+      '甲申', '乙酉', '丙戌', '丁亥', '戊子', '己丑', '庚寅', '辛卯', '壬辰', '癸巳',
+      '甲午', '乙未', '丙申', '丁酉', '戊戌', '己亥', '庚子', '辛丑', '壬寅', '癸卯',
+      '甲辰', '乙巳', '丙午', '丁未', '戊申', '己酉', '庚戌', '辛亥', '壬子', '癸丑',
+      '甲寅', '乙卯', '丙辰', '丁巳', '戊午', '己未', '庚申', '辛酉', '壬戌', '癸亥',
     ];
     const List<String> _branches = [
-      '子',
-      '丑',
-      '寅',
-      '卯',
-      '辰',
-      '巳',
-      '午',
-      '未',
-      '申',
-      '酉',
-      '戌',
-      '亥',
+      '子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥',
     ];
     int idx = _sixtyJiaZi.indexOf(ganZhi);
     if (idx == -1) return '戌亥';
@@ -938,49 +874,40 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  // 🌟 構建行星占斷列表 UI (已優化小螢幕自適應)
   Widget _buildPlanetDivinationList(String fourPillars) {
     List<String> pillars = fourPillars.split(' ');
     if (pillars.length < 3) return const SizedBox.shrink();
 
-    String dayPillar = pillars[2]; // 日柱
-    String dayGan = dayPillar[0]; // 日干
-    String dayZhi = dayPillar.length > 1 ? dayPillar[1] : '子'; // 日支
+    String dayPillar = pillars[2];
+    String dayGan = dayPillar[0];
+    String dayZhi = dayPillar.length > 1 ? dayPillar[1] : '子';
 
     const List<String> planets = [
-      '太陽',
-      '月亮',
-      '水星',
-      '金星',
-      '火星',
-      '木星',
-      '土星',
-      '天王',
-      '海王',
-      '冥王',
+      '太陽', '月亮', '水星', '金星', '火星',
+      '木星', '土星', '天王', '海王', '冥王'
     ];
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(8), // 稍微縮小 padding，讓內容更緊湊
+      padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.grey[50],
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.grey.shade300),
       ),
       child: Wrap(
-        spacing: 12, // 水平項目間距
-        runSpacing: 6, // 垂直行距
-        alignment: WrapAlignment.center, // 居中對齊
+        spacing: 12,
+        runSpacing: 6,
+        alignment: WrapAlignment.center,
         children: planets.map((planet) {
           String liuQin = _getPlanetLiuQin(planet, dayGan);
           String wangShuai = _getPlanetWangShuai(planet, dayZhi);
           return Text(
             '$planet$liuQin$wangShuai',
             style: TextStyle(
-              fontSize: 16, // 稍微縮小字體，更好適應小螢幕
+              fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: _getWangShuaiColor(wangShuai), // 🌟 根據旺衰顯示顏色
+              color: _getWangShuaiColor(wangShuai),
             ),
           );
         }).toList(),
@@ -988,7 +915,6 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // 🌟 新增：根據旺衰獲取顏色
   Color _getWangShuaiColor(String wangShuai) {
     switch (wangShuai) {
       case '相':
@@ -1006,7 +932,6 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  // 🌟 查表一：獲取行星六親
   String _getPlanetLiuQin(String planet, String dayGan) {
     int ganIndex;
     if (['甲', '乙'].contains(dayGan))
@@ -1018,7 +943,7 @@ class _HomePageState extends State<HomePage> {
     else if (['庚', '辛'].contains(dayGan))
       ganIndex = 3;
     else
-      ganIndex = 4; // 壬癸
+      ganIndex = 4;
 
     const Map<String, List<String>> table1 = {
       '太陽': ['父母', '兄弟', '子孫', '妻財', '官鬼'],
@@ -1036,7 +961,6 @@ class _HomePageState extends State<HomePage> {
     return table1[planet]?[ganIndex] ?? '';
   }
 
-  // 🌟 查表二：獲取行星旺衰
   String _getPlanetWangShuai(String planet, String dayZhi) {
     int zhiIndex;
     if (['亥', '子'].contains(dayZhi))
@@ -1048,7 +972,7 @@ class _HomePageState extends State<HomePage> {
     else if (['申', '酉'].contains(dayZhi))
       zhiIndex = 3;
     else
-      zhiIndex = 4; // 丑辰未戌
+      zhiIndex = 4;
 
     const Map<String, List<String>> table2 = {
       '太陽': ['囚', '休', '旺', '死', '相'],
@@ -1066,104 +990,220 @@ class _HomePageState extends State<HomePage> {
     return table2[planet]?[zhiIndex] ?? '';
   }
 }
+===== J:\Projects\hide_commander\lib\providers\dunjia_provider.dart =====
+import 'package:flutter/material.dart';
+import '../models/astro_result_model.dart';
+import '../models/dunjia_result_model.dart';
+import '../models/location_model.dart';
+import '../services/astro_calculator_service.dart';
+import '../services/dunjia_calculator.dart';
+import '../services/solar_term_calculator.dart';
+import '../services/storage_service.dart';
+
+class DunjiaProvider extends ChangeNotifier {
+  // 🌟 狀態變數 (原本在 HomePage 裡的)
+  LocationModel? _currentLocation;
+  DateTime _standardTime = DateTime.now();
+  DateTime _trueSolarTime = DateTime.now();
+  AstroResultModel? _result;
+  bool _isLoading = false;
+  List<DunjiaCellModel> _dunjiaCells = [];
+  String _currentJuName = '陽遁一局';
+
+  //  Getters (供 UI 讀取)
+  LocationModel? get currentLocation => _currentLocation;
+  DateTime get standardTime => _standardTime;
+  DateTime get trueSolarTime => _trueSolarTime;
+  AstroResultModel? get result => _result;
+  bool get isLoading => _isLoading;
+  List<DunjiaCellModel> get dunjiaCells => _dunjiaCells;
+  String get currentJuName => _currentJuName;
+
+  // 🌟 初始化
+  Future<void> init() async {
+    LocationModel lastLoc = await StorageService.getLastLocation();
+    _currentLocation = lastLoc;
+    _standardTime = _getLocalStandardTime(lastLoc.longitude);
+    _trueSolarTime = _calculateTrueSolarTime(_standardTime, lastLoc.longitude);
+    notifyListeners();
+    calculateAstro();
+  }
+
+  // 🌟 核心計算邏輯
+  Future<void> calculateAstro() async {
+    if (_currentLocation == null) return;
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      AstroResultModel result = await AstroCalculatorService.calculate(
+        dateTime: _trueSolarTime,
+        location: _currentLocation!,
+      );
+      _result = result;
+      _isLoading = false;
+      notifyListeners();
+
+      double solarLon = _result!.planetaryLongitudes['太陽：'] ?? 0;
+      _updateDunjiaBoardByLongitude(solarLon);
+    } catch (e) {
+      _isLoading = false;
+      notifyListeners();
+      // 注意：這裡無法直接顯示 SnackBar，需要回傳錯誤或透過 callback 處理
+      print('計算錯誤：$e');
+    }
+  }
+
+  void _updateDunjiaBoardByLongitude(double longitude) {
+    var juInfo = SolarTermCalculator.calculateJuByLongitude(longitude);
+    double moonLon = _result?.planetaryLongitudes['月亮：'] ?? 0.0;
+    double mcLon = _result?.planetaryLongitudes['天頂：'] ?? 0.0;
+    String timeGanZhi = '甲子';
+
+    if (_result != null && _result!.fourPillars.length >= 4) {
+      timeGanZhi = _result!.fourPillars.substring(_result!.fourPillars.length - 2);
+    }
+
+    _dunjiaCells = DunjiaCalculator.generateBoard(
+      isYangDun: juInfo['isYangDun'],
+      juNumber: juInfo['juNumber'],
+      timeGanZhi: timeGanZhi,
+      dayGanZhi: _result != null && _result!.fourPillars.split(' ').length > 2
+          ? _result!.fourPillars.split(' ')[2]
+          : '甲子',
+      moonLongitude: moonLon,
+      midheavenLongitude: mcLon,
+      solarLongitude: longitude,
+    );
+
+    _currentJuName = '${juInfo['isYangDun'] ? "陽遁" : "陰遁"}${juInfo['juNumber']}局 (${juInfo['termName']})';
+    notifyListeners();
+  }
+
+  //  用戶操作處理
+  void onLocationSelected(LocationModel loc) {
+    _currentLocation = loc;
+    _standardTime = _getLocalStandardTime(loc.longitude);
+    _trueSolarTime = _calculateTrueSolarTime(_standardTime, loc.longitude);
+    notifyListeners();
+    calculateAstro();
+  }
+
+  void onTimeSelected(DateTime time) {
+    _standardTime = time;
+    if (_currentLocation != null) {
+      _trueSolarTime = _calculateTrueSolarTime(_standardTime, _currentLocation!.longitude);
+    }
+    notifyListeners();
+    calculateAstro();
+  }
+
+  void useCurrentTime() {
+    if (_currentLocation == null) return;
+    _standardTime = _getLocalStandardTime(_currentLocation!.longitude);
+    _trueSolarTime = _calculateTrueSolarTime(_standardTime, _currentLocation!.longitude);
+    notifyListeners();
+    calculateAstro();
+  }
+
+  // 🌟 輔助方法 (從 HomePage 移過來)
+  DateTime _getLocalStandardTime(double longitude) {
+    DateTime localNow = DateTime.now();  // 直接獲取本地時間
+    return DateTime(
+      localNow.year,
+      localNow.month,
+      localNow.day,
+      localNow.hour,
+      localNow.minute,
+      localNow.second,
+    );
+  }
+
+
+  DateTime _calculateTrueSolarTime(DateTime standardTime, double longitude) {
+    double standardMeridian = (longitude / 15.0).round() * 15.0;
+    double longitudeDiff = longitude - standardMeridian;
+    int longitudeOffsetMinutes = (longitudeDiff * 4).round();
+    double eotMinutes = AstroCalculatorService.getEquationOfTime(standardTime.toUtc());
+    return standardTime.add(Duration(minutes: longitudeOffsetMinutes + eotMinutes.round()));
+  }
+
+  String formatDateTime(DateTime dt) {
+    return '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')} ${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
+  }
+}
 ===== J:\Projects\hide_commander\lib\services\astro_calculator_service.dart =====
+// lib/services/astro_calculator_service.dart
 import 'dart:math' as math;
 
 import 'package:astronomia/astronomia.dart';
-import 'package:astronomia/coord.dart'
-    as coord;
-import 'package:astronomia/elliptic.dart'
-    as elliptic;
-import 'package:astronomia/moonposition.dart'
-    as moon;
-import 'package:astronomia/nutation.dart'
-    as nutation;
+import 'package:astronomia/coord.dart' as coord;
+import 'package:astronomia/elliptic.dart' as elliptic;
+import 'package:astronomia/moonposition.dart' as moon;
+import 'package:astronomia/nutation.dart' as nutation;
 import 'package:astronomia/planetposition.dart';
-import 'package:astronomia/solar.dart'
-    as solar;
+import 'package:astronomia/solar.dart' as solar;
 import 'package:lunar/lunar.dart';
 
 import '../models/astro_result_model.dart';
 import '../models/location_model.dart';
+import 'mc_calculator.dart'; // 🌟 新增：引入天頂計算器
 
 class AstroCalculatorService {
-  static Future<AstroResultModel>
-  calculate({
+  static Future<AstroResultModel> calculate({
     required DateTime dateTime,
     required LocationModel location,
   }) async {
-    // 1. 公曆格式化 (此時 dateTime 已經是真太陽時了)
+    // 1. 公曆格式化 (此時 dateTime 數值上是本地標準時間)
     String solarDate =
         '${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')} ${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}';
 
-    // 2. 農曆與四柱計算
-    Solar solarDateObj = Solar.fromDate(
-      dateTime,
-    );
+    // 2. 農曆與四柱計算 (使用本地時間數值)
+    Solar solarDateObj = Solar.fromDate(dateTime);
     Lunar lunar = solarDateObj.getLunar();
 
     String lunarDate =
         '${lunar.getYearInGanZhi()}年 ${lunar.getMonthInChinese()}月 ${lunar.getDayInChinese()}';
 
-    String yearPillar = lunar
-        .getYearInGanZhi();
-    String monthPillar = lunar
-        .getMonthInGanZhi();
-    String dayPillar = lunar
-        .getDayInGanZhi();
-    String timePillar = lunar
-        .getTimeInGanZhi();
-    String fourPillars =
-        '$yearPillar $monthPillar $dayPillar $timePillar';
+    String yearPillar = lunar.getYearInGanZhi();
+    String monthPillar = lunar.getMonthInGanZhi();
+    String dayPillar = lunar.getDayInGanZhi();
+    String timePillar = lunar.getTimeInGanZhi();
+    String fourPillars = '$yearPillar $monthPillar $dayPillar $timePillar';
 
     // 3. 天文計算
-    DateTime utcTime = dateTime.toUtc();
+    // 🌟 核心修正：不信任 .toUtc()，根據經度手動計算真正的 UTC 時間數值
+    int timeZoneOffsetHours = (location.longitude / 15.0).round();
+    DateTime trueUtcTime = dateTime.subtract(
+      Duration(hours: timeZoneOffsetHours),
+    );
+
     double dayFraction =
-        (utcTime.hour +
-            utcTime.minute / 60.0 +
-            utcTime.second / 3600.0) /
+        (trueUtcTime.hour +
+            trueUtcTime.minute / 60.0 +
+            trueUtcTime.second / 3600.0) /
         24.0;
     double jd = calendarGregorianToJD(
-      utcTime.year,
-      utcTime.month,
-      utcTime.day + dayFraction,
+      trueUtcTime.year,
+      trueUtcTime.month,
+      trueUtcTime.day + dayFraction,
     );
     double t = j2000Century(jd);
 
     Map<String, double> longitudes = {};
 
     // (1) 太陽黃經
-    double sunLon = solar.apparentLongitude(
-      t,
-    );
-    // longitudes['太陽 (Sun)'] =
-    longitudes['太陽：'] = _normalizeDegree(
-      toDeg(sunLon),
-    );
+    double sunLon = solar.apparentLongitude(t);
+    longitudes['太陽：'] = _normalizeDegree(toDeg(sunLon));
 
-    // (2) 月亮黃經 (已加入 4.3 度修正)
+    // (2) 月亮黃經 - 🌟 移除錯誤的 4.3 度與章動修正，直接使用精確位置
     var moonPos = moon.position(jd);
     double moonLon = moonPos.lon;
-    var nut = nutation.nutation(jd);
-    moonLon += nut.dPsi;
-
-    double moonCorrection = toRad(4.3);
-    moonLon -= moonCorrection;
-    // longitudes['月亮 (Moon)'] =
-    longitudes['月亮：'] = _normalizeDegree(
-      toDeg(moonLon),
-    );
+    longitudes['月亮：'] = _normalizeDegree(toDeg(moonLon));
 
     // (3) 其他行星黃經
     final earth = Planet(planetEarth);
     final planets = {
-      // '水星 (Mercury)': Planet(planetMercury),
-      // '金星 (Venus)': Planet(planetVenus),
-      // '火星 (Mars)': Planet(planetMars),
-      // '木星 (Jupiter)': Planet(planetJupiter),
-      // '土星 (Saturn)': Planet(planetSaturn),
-      // '天王星 (Uranus)': Planet(planetUranus),
-      // '海王星 (Neptune)': Planet(
       '水星：': Planet(planetMercury),
       '金星：': Planet(planetVenus),
       '火星：': Planet(planetMars),
@@ -1178,36 +1218,21 @@ class AstroCalculatorService {
     double cosEps = math.cos(eps);
 
     planets.forEach((name, planet) {
-      var eqPos = elliptic.position(
-        planet,
-        earth,
-        jd,
-      );
-      var eclPos = coord.eqToEcl(
-        eqPos.ra,
-        eqPos.dec,
-        sinEps,
-        cosEps,
-      );
-      longitudes[name] = _normalizeDegree(
-        toDeg(eclPos.lon),
-      );
+      var eqPos = elliptic.position(planet, earth, jd);
+      var eclPos = coord.eqToEcl(eqPos.ra, eqPos.dec, sinEps, cosEps);
+      longitudes[name] = _normalizeDegree(toDeg(eclPos.lon));
     });
 
-    // (3-1) 冥王星計算 - 使用 Meeus 精確算法
-    // longitudes['冥王星 (Pluto)'] =
-    longitudes['冥王星：'] =
-        _calculatePlutoLongitude(jd);
+    // (3-1) 冥王星計算 - 使用 Meeus 精確算法 (地心視黃經)
+    //不顯示冥王星
+    longitudes['冥王星：'] = _calculatePlutoGeocentricLongitude(jd);
 
-    // (4) 天頂 (MC) 計算
-    double mc = _calculateMidheaven(
-      dateTime,
-      location.longitude,
+    // (4) 天頂 (MC) 計算 -  使用專門的 MCCalculator
+    double mc = MCCalculator.computeMCFromDateTime(
+      utcDateTime: trueUtcTime,
+      longitude: location.longitude,
     );
-    // longitudes['天頂 (MC)'] =
-    longitudes['天頂：'] = _normalizeDegree(
-      mc,
-    );
+    longitudes['天頂：'] = _normalizeDegree(mc);
 
     return AstroResultModel(
       solarDate: solarDate,
@@ -1217,35 +1242,14 @@ class AstroCalculatorService {
     );
   }
 
-  // 🌟 新增：計算均時差 (Equation of Time)，單位：分鐘
-  // 使用 NOAA 高精度近似公式，誤差在 1 分鐘以內
-  static double getEquationOfTime(
-    DateTime utcDate,
-  ) {
-    // 計算是一年中的第幾天 (Day of Year)
-    DateTime startOfYear = DateTime.utc(
-      utcDate.year,
-      1,
-      1,
-    );
-    int dayOfYear =
-        utcDate
-            .difference(startOfYear)
-            .inDays +
-        1;
+  // 🌟 輔助方法：計算均時差 (Equation of Time)
+  static double getEquationOfTime(DateTime utcDate) {
+    DateTime startOfYear = DateTime.utc(utcDate.year, 1, 1);
+    int dayOfYear = utcDate.difference(startOfYear).inDays + 1;
 
-    double hour =
-        utcDate.hour +
-        utcDate.minute / 60.0;
+    double hour = utcDate.hour + utcDate.minute / 60.0;
+    double gamma = 2 * math.pi / 365 * (dayOfYear - 1 + (hour - 12) / 24);
 
-    // gamma: 弧度
-    double gamma =
-        2 *
-        math.pi /
-        365 *
-        (dayOfYear - 1 + (hour - 12) / 24);
-
-    // EoT 公式 (分鐘)
     double eqtime =
         229.18 *
         (0.000075 +
@@ -1257,199 +1261,28 @@ class AstroCalculatorService {
     return eqtime;
   }
 
-  // ── 冥王星擾動項係數表（Meeus Table 37.a，共 35 項）──────────────────
-  static const List<List<double>>
-  _plutoTerms = [
-    [
-      0,
-      0,
-      1,
-      -19799805,
-      19850055,
-      -5452852,
-      -14974862,
-      66865439,
-      68951812,
-    ],
-    [
-      0,
-      0,
-      2,
-      897144,
-      -4954829,
-      3527812,
-      1672790,
-      -11827535,
-      -332538,
-    ],
-    [
-      0,
-      0,
-      3,
-      611149,
-      1211027,
-      -1050748,
-      327647,
-      1593179,
-      -1438890,
-    ],
-    [
-      0,
-      0,
-      4,
-      -341243,
-      -189585,
-      178690,
-      -292153,
-      -18444,
-      483220,
-    ],
-    [
-      0,
-      0,
-      5,
-      129287,
-      -34992,
-      18763,
-      100326,
-      -65977,
-      -85431,
-    ],
-    [
-      0,
-      0,
-      6,
-      -38164,
-      30893,
-      -30594,
-      -25209,
-      31174,
-      -6032,
-    ],
-    [
-      0,
-      1,
-      -1,
-      20442,
-      -9987,
-      4878,
-      11714,
-      -22608,
-      -6723,
-    ],
-    [
-      0,
-      1,
-      0,
-      -4063,
-      -9610,
-      952,
-      -3451,
-      -2689,
-      -8246,
-    ],
-    [
-      0,
-      1,
-      1,
-      -6016,
-      -2689,
-      4030,
-      7340,
-      -9799,
-      -5175,
-    ],
-    [
-      0,
-      1,
-      2,
-      -3956,
-      3039,
-      682,
-      477,
-      -5849,
-      -4492,
-    ],
-    [
-      0,
-      1,
-      3,
-      -667,
-      304,
-      714,
-      500,
-      965,
-      -1280,
-    ],
-    [
-      0,
-      2,
-      -2,
-      1276,
-      -1181,
-      519,
-      -1015,
-      1814,
-      -513,
-    ],
-    [
-      0,
-      2,
-      -1,
-      1152,
-      -1819,
-      1415,
-      -479,
-      2225,
-      -67,
-    ],
-    [
-      0,
-      2,
-      0,
-      632,
-      -994,
-      256,
-      -307,
-      578,
-      -649,
-    ],
+  // ── 冥王星擾動項係數表 ──────────────────
+  static const List<List<double>> _plutoTerms = [
+    [0, 0, 1, -19799805, 19850055, -5452852, -14974862, 66865439, 68951812],
+    [0, 0, 2, 897144, -4954829, 3527812, 1672790, -11827535, -332538],
+    [0, 0, 3, 611149, 1211027, -1050748, 327647, 1593179, -1438890],
+    [0, 0, 4, -341243, -189585, 178690, -292153, -18444, 483220],
+    [0, 0, 5, 129287, -34992, 18763, 100326, -65977, -85431],
+    [0, 0, 6, -38164, 30893, -30594, -25209, 31174, -6032],
+    [0, 1, -1, 20442, -9987, 4878, 11714, -22608, -6723],
+    [0, 1, 0, -4063, -9610, 952, -3451, -2689, -8246],
+    [0, 1, 1, -6016, -2689, 4030, 7340, -9799, -5175],
+    [0, 1, 2, -3956, 3039, 682, 477, -5849, -4492],
+    [0, 1, 3, -667, 304, 714, 500, 965, -1280],
+    [0, 2, -2, 1276, -1181, 519, -1015, 1814, -513],
+    [0, 2, -1, 1152, -1819, 1415, -479, 2225, -67],
+    [0, 2, 0, 632, -994, 256, -307, 578, -649],
     [0, 2, 1, -70, 468, -42, -90, -17, -85],
-    [
-      1,
-      -1,
-      0,
-      -56,
-      -90,
-      -67,
-      -42,
-      -116,
-      -89,
-    ],
-    [
-      1,
-      -1,
-      1,
-      -35,
-      -162,
-      -247,
-      -165,
-      -13,
-      -167,
-    ],
+    [1, -1, 0, -56, -90, -67, -42, -116, -89],
+    [1, -1, 1, -35, -162, -247, -165, -13, -167],
     [1, 0, -3, -56, 45, -3, -3, -7, -5],
     [1, 0, -2, -47, -198, 31, 44, -5, -95],
-    [
-      1,
-      0,
-      -1,
-      2040,
-      459,
-      -147,
-      148,
-      12,
-      367,
-    ],
+    [1, 0, -1, 2040, 459, -147, 148, 12, 367],
     [1, 0, 0, 19, -338, -17, -53, 0, 0],
     [1, 0, 1, -13, 83, -45, -7, 0, 0],
     [1, 0, 2, -12, 80, -4, -6, 0, 0],
@@ -1468,59 +1301,57 @@ class AstroCalculatorService {
   ];
 
   static const double _L0 = 240.2346;
-  static const double _B0 = -4.094635;
-  static const double _R0 = 40.7442369;
 
-  static double _calculatePlutoLongitude(
-    double jd,
-  ) {
+  static double _calculatePlutoGeocentricLongitude(double jd) {
+    final T = (jd - 2451545.0) / 36525.0;
+    double earthLon = 100.46645 + 36000.76983 * T + 0.0003032 * T * T;
+    earthLon = _normalizeDegree(earthLon);
+
+    double plutoLon = _calculatePlutoHeliocentricLongitude(jd);
+
+    double earthRad = 1.0;
+    double plutoRad = 39.5;
+
+    double earthX = earthRad * math.cos(toRad(earthLon));
+    double earthY = earthRad * math.sin(toRad(earthLon));
+
+    double plutoX = plutoRad * math.cos(toRad(plutoLon));
+    double plutoY = plutoRad * math.sin(toRad(plutoLon));
+
+    double relX = plutoX - earthX;
+    double relY = plutoY - earthY;
+
+    double geoLon = toDeg(math.atan2(relY, relX));
+    return _normalizeDegree(geoLon);
+  }
+
+  static double _calculatePlutoHeliocentricLongitude(double jd) {
     final T = (jd - 2451545.0) / 36525.0;
     final J = 34.35 + 3034.9057 * T;
     final S = 50.08 + 1222.1138 * T;
     final P = 238.96 + 144.9600 * T;
 
     double sumL = 0;
-
     for (final t in _plutoTerms) {
-      final alpha = toRad(
-        t[0] * J + t[1] * S + t[2] * P,
-      );
+      final alpha = toRad(t[0] * J + t[1] * S + t[2] * P);
       final sinA = math.sin(alpha);
       final cosA = math.cos(alpha);
       sumL += t[3] * sinA + t[4] * cosA;
     }
 
-    double L =
-        _L0 + 144.9600 * T + sumL * 1e-6;
+    double L = _L0 + 144.9600 * T + sumL * 1e-6;
     return _normalizeDegree(L);
   }
 
-  static double _calculateMidheaven(
-    DateTime localTime,
-    double longitude,
-  ) {
-    // 🌟 根據經度動態計算時差，徹底解決時區 Bug
-    // 經度每 15 度 = 1 小時
-    double timeOffsetHours =
-        longitude / 15.0;
-    int hours = timeOffsetHours.floor();
-    int minutes =
-        ((timeOffsetHours - hours) * 60)
-            .round();
-
-    // 動態減去該地點的時差，轉換為 UTC 時間
-    DateTime utTime = localTime.subtract(
-      Duration(
-        hours: hours,
-        minutes: minutes,
-      ),
-    );
-
-    int year = utTime.year;
-    int month = utTime.month;
-    int day = utTime.day;
+  // 🌟 修正：天頂計算 (直接接收真正的 UTC 時間，使用 IAU 2006 精確公式)
+  static double _calculateMidheaven(DateTime trueUtcTime, double longitude) {
+    int year = trueUtcTime.year;
+    int month = trueUtcTime.month;
+    int day = trueUtcTime.day;
     double hour =
-        utTime.hour + utTime.minute / 60.0;
+        trueUtcTime.hour +
+        trueUtcTime.minute / 60.0 +
+        trueUtcTime.second / 3600.0;
 
     int y = year;
     int m = month;
@@ -1539,43 +1370,39 @@ class AstroCalculatorService {
         b -
         1524.5;
 
-    double t = (jd - 2451545.0) / 36525.0;
+    double T = (jd - 2451545.0) / 36525.0;
 
+    // IAU 2006 GMST 公式
     double gmst =
         280.46061837 +
-        360.98564736629 * (jd - 2451545.0);
+        360.98564736629 * (jd - 2451545.0) +
+        0.000387933 * T * T -
+        T * T * T / 38710000.0;
+
     gmst = ((gmst % 360) + 360) % 360;
 
     double lst = gmst + longitude;
     lst = ((lst % 360) + 360) % 360;
 
-    double ramc = lst;
-
     double epsilon =
-        23.439291111 - 0.013004167 * t;
+        23.439291111 -
+        0.013004167 * T -
+        0.0000001639 * T * T +
+        0.0000005036 * T * T * T;
 
-    double ramcRad = toRad(ramc);
+    double ramcRad = toRad(lst);
     double epsRad = toRad(epsilon);
 
     double sinRamc = math.sin(ramcRad);
-    double cosRamcTimesCosEps =
-        math.cos(ramcRad) *
-        math.cos(epsRad);
+    double cosRamc = math.cos(ramcRad);
 
-    double mc = toDeg(
-      math.atan2(
-        sinRamc,
-        cosRamcTimesCosEps,
-      ),
-    );
+    double mc = toDeg(math.atan2(sinRamc, cosRamc / math.cos(epsRad)));
     mc = _normalizeDegree(mc);
 
     return mc;
   }
 
-  static double _normalizeDegree(
-    double deg,
-  ) {
+  static double _normalizeDegree(double deg) {
     deg = deg % 360;
     if (deg < 0) deg += 360;
     return deg;
@@ -1589,9 +1416,7 @@ class AstroCalculatorService {
     return deg * math.pi / 180.0;
   }
 
-  static String getZodiacSign(
-    double longitude,
-  ) {
+  static String getZodiacSign(double longitude) {
     longitude = _normalizeDegree(longitude);
 
     const List<String> signs = [
@@ -1609,13 +1434,10 @@ class AstroCalculatorService {
       '亥雙魚',
     ];
 
-    int signIndex = (longitude / 30)
-        .floor();
+    int signIndex = (longitude / 30).floor();
     double degreeInSign = longitude % 30;
     int degrees = degreeInSign.floor();
-    int minutes =
-        ((degreeInSign - degrees) * 60)
-            .round();
+    int minutes = ((degreeInSign - degrees) * 60).round();
 
     if (minutes == 60) {
       degrees += 1;
@@ -1624,27 +1446,93 @@ class AstroCalculatorService {
 
     return '${signs[signIndex]} ${degrees}°${minutes.toString().padLeft(2, '0')}\'';
   }
+
+  // 🌟 修正：判斷行星是否逆行 (接收本地時間和經度，內部手動計算 UTC)
+  static bool isRetrograde(
+    String planetKey,
+    DateTime localTime,
+    double longitude,
+  ) {
+    if (planetKey == '太陽：' || planetKey == '月亮：') return false;
+
+    // 🌟 核心修正：根據經度手動計算真正的 UTC 時間
+    int timeZoneOffsetHours = (longitude / 15.0).round();
+    DateTime trueUtcTime = localTime.subtract(
+      Duration(hours: timeZoneOffsetHours),
+    );
+
+    int daysToCompare;
+    if (planetKey == '冥王星：') {
+      daysToCompare = 10;
+    } else if (planetKey == '海王星：' || planetKey == '天王星：') {
+      daysToCompare = 5;
+    } else {
+      daysToCompare = 1;
+    }
+
+    double dayFraction =
+        (trueUtcTime.hour +
+            trueUtcTime.minute / 60.0 +
+            trueUtcTime.second / 3600.0) /
+        24.0;
+    double jd1 = calendarGregorianToJD(
+      trueUtcTime.year,
+      trueUtcTime.month,
+      trueUtcTime.day + dayFraction,
+    );
+
+    double jdBefore = jd1 - daysToCompare / 2;
+    double jdAfter = jd1 + daysToCompare / 2;
+
+    double lonBefore = _calculateSinglePlanetLongitude(planetKey, jdBefore);
+    double lonAfter = _calculateSinglePlanetLongitude(planetKey, jdAfter);
+
+    double diff = lonAfter - lonBefore;
+
+    if (diff > 180) diff -= 360;
+    if (diff < -180) diff += 360;
+
+    double dailyChange = diff / daysToCompare;
+    double threshold = (planetKey == '冥王星：') ? 0.001 : 0.01;
+
+    return dailyChange < -threshold;
+  }
+
+  static double _calculateSinglePlanetLongitude(String planetKey, double jd) {
+    if (planetKey == '冥王星：') {
+      return _calculatePlutoGeocentricLongitude(jd);
+    }
+    final earth = Planet(planetEarth);
+    final planets = {
+      '水星：': Planet(planetMercury),
+      '金星：': Planet(planetVenus),
+      '火星：': Planet(planetMars),
+      '木星：': Planet(planetJupiter),
+      '土星：': Planet(planetSaturn),
+      '天王星：': Planet(planetUranus),
+      '海王星：': Planet(planetNeptune),
+    };
+
+    if (!planets.containsKey(planetKey)) return 0;
+
+    double t = j2000Century(jd);
+    double eps = nutation.meanObliquity(t);
+    double sinEps = math.sin(eps);
+    double cosEps = math.cos(eps);
+
+    var eqPos = elliptic.position(planets[planetKey]!, earth, jd);
+    var eclPos = coord.eqToEcl(eqPos.ra, eqPos.dec, sinEps, cosEps);
+
+    return _normalizeDegree(toDeg(eclPos.lon));
+  }
 }
 ===== J:\Projects\hide_commander\lib\services\divination_service.dart =====
 // lib/services/divination_service.dart
+import '../data/divination_tables.dart';
+import '../data/constants.dart';
+
 /// 遁甲占斷服務
-/// 專門處理六親、光譜、歸藏、強弱等占斷法訣的查表邏輯
 class DivinationService {
-  // ========================================
-  // 六親查表（九星六親 - 用於執符宮 R5/liuQin4）
-  // ========================================
-  static const List<List<String>>
-  starLiuQinTable = [
-    ['父母', '官鬼', '妻財', '子孫', '兄弟'],
-    ['妻財', '子孫', '兄弟', '父母', '官鬼'],
-    ['兄弟', '父母', '官鬼', '妻財', '子孫'],
-    ['兄弟', '父母', '官鬼', '妻財', '子孫'],
-    ['妻財', '子孫', '兄弟', '父母', '官鬼'],
-    ['官鬼', '妻財', '子孫', '兄弟', '父母'],
-    ['官鬼', '妻財', '子孫', '兄弟', '父母'],
-    ['妻財', '子孫', '兄弟', '父母', '官鬼'],
-    ['子孫', '兄弟', '父母', '官鬼', '妻財'],
-  ];
 
   static int getDayGanIndex(String gan) {
     if (['甲', '乙'].contains(gan)) return 0;
@@ -1656,824 +1544,160 @@ class DivinationService {
   }
 
   static int getStarIndex(String star) {
-    const stars = [
-      '蓬',
-      '芮',
-      '沖',
-      '輔',
-      '禽',
-      '心',
-      '柱',
-      '任',
-      '英',
-    ];
-    int index = stars.indexOf(star);
+    int index = starsList.indexOf(star);
     return index >= 0 ? index : 0;
   }
 
-  static String getStarLiuQin(
-    String star,
-    String dayGan,
-  ) {
+  static String getStarLiuQin(String star, String dayGan) {
     int starIdx = getStarIndex(star);
     int ganIdx = getDayGanIndex(dayGan);
-    if (starIdx < 0 ||
-        starIdx >= starLiuQinTable.length)
-      return '';
-    if (ganIdx < 0 || ganIdx >= 5)
-      return '';
+    if (starIdx < 0 || starIdx >= starLiuQinTable.length) return '';
+    if (ganIdx < 0 || ganIdx >= 5) return '';
     return starLiuQinTable[starIdx][ganIdx];
   }
 
-  // ========================================
-  // 其他宮位九星六親查表 (用於 R5/liuQin4 - 非執符宮)
-  // ========================================
-  static const List<List<String>>
-  otherPalaceStarLiuQinTable = [
-    [
-      '兄弟',
-      '妻財',
-      '父母',
-      '父母',
-      '妻財',
-      '子孫',
-      '子孫',
-      '妻財',
-      '官鬼',
-    ],
-    [
-      '官鬼',
-      '兄弟',
-      '妻財',
-      '妻財',
-      '兄弟',
-      '父母',
-      '父母',
-      '兄弟',
-      '子孫',
-    ],
-    [
-      '子孫',
-      '官鬼',
-      '兄弟',
-      '兄弟',
-      '官鬼',
-      '妻財',
-      '妻財',
-      '官鬼',
-      '父母',
-    ],
-    [
-      '子孫',
-      '官鬼',
-      '兄弟',
-      '兄弟',
-      '官鬼',
-      '妻財',
-      '妻財',
-      '官鬼',
-      '父母',
-    ],
-    [
-      '官鬼',
-      '兄弟',
-      '妻財',
-      '妻財',
-      '兄弟',
-      '父母',
-      '父母',
-      '兄弟',
-      '子孫',
-    ],
-    [
-      '父母',
-      '子孫',
-      '官鬼',
-      '官鬼',
-      '子孫',
-      '兄弟',
-      '兄弟',
-      '子孫',
-      '妻財',
-    ],
-    [
-      '父母',
-      '子孫',
-      '官鬼',
-      '官鬼',
-      '子孫',
-      '兄弟',
-      '兄弟',
-      '子孫',
-      '妻財',
-    ],
-    [
-      '官鬼',
-      '兄弟',
-      '妻財',
-      '妻財',
-      '兄弟',
-      '父母',
-      '父母',
-      '兄弟',
-      '子孫',
-    ],
-    [
-      '妻財',
-      '父母',
-      '子孫',
-      '子孫',
-      '父母',
-      '官鬼',
-      '官鬼',
-      '父母',
-      '兄弟',
-    ],
-  ];
-
-  static String getOtherPalaceStarLiuQin(
-    String zhiFuStar,
-    String otherStar,
-  ) {
+  static String getOtherPalaceStarLiuQin(String zhiFuStar, String otherStar) {
     int zhiFuIdx = getStarIndex(zhiFuStar);
     int otherIdx = getStarIndex(otherStar);
-    if (zhiFuIdx < 0 || zhiFuIdx >= 9)
-      return '';
-    if (otherIdx < 0 || otherIdx >= 9)
-      return '';
+    if (zhiFuIdx < 0 || zhiFuIdx >= 9) return '';
+    if (otherIdx < 0 || otherIdx >= 9) return '';
     return otherPalaceStarLiuQinTable[otherIdx][zhiFuIdx];
   }
 
-  // ========================================
-  // 星對宮位六親查表 (用於 B3/liuQinBottom)
-  // ========================================
-  static const List<List<String>>
-  _starToPalaceLiuQinTable = [
-    [
-      '兄弟',
-      '妻財',
-      '父母',
-      '父母',
-      '妻財',
-      '子孫',
-      '子孫',
-      '妻財',
-      '官鬼',
-    ],
-    [
-      '官鬼',
-      '兄弟',
-      '妻財',
-      '妻財',
-      '兄弟',
-      '父母',
-      '父母',
-      '兄弟',
-      '子孫',
-    ],
-    [
-      '子孫',
-      '官鬼',
-      '兄弟',
-      '兄弟',
-      '官鬼',
-      '妻財',
-      '妻財',
-      '官鬼',
-      '父母',
-    ],
-    [
-      '子孫',
-      '官鬼',
-      '兄弟',
-      '兄弟',
-      '官鬼',
-      '妻財',
-      '妻財',
-      '官鬼',
-      '父母',
-    ],
-    [
-      '官鬼',
-      '兄弟',
-      '妻財',
-      '妻財',
-      '兄弟',
-      '父母',
-      '父母',
-      '兄弟',
-      '子孫',
-    ],
-    [
-      '父母',
-      '子孫',
-      '官鬼',
-      '官鬼',
-      '子孫',
-      '兄弟',
-      '兄弟',
-      '子孫',
-      '妻財',
-    ],
-    [
-      '父母',
-      '子孫',
-      '官鬼',
-      '官鬼',
-      '子孫',
-      '兄弟',
-      '兄弟',
-      '子孫',
-      '妻財',
-    ],
-    [
-      '官鬼',
-      '兄弟',
-      '妻財',
-      '妻財',
-      '兄弟',
-      '父母',
-      '父母',
-      '兄弟',
-      '子孫',
-    ],
-    [
-      '妻財',
-      '父母',
-      '子孫',
-      '子孫',
-      '父母',
-      '官鬼',
-      '官鬼',
-      '父母',
-      '兄弟',
-    ],
-  ];
-
-  static String getStarToPalaceLiuQin(
-    String zhiFuStar,
-    int palaceNum,
-  ) {
+  static String getStarToPalaceLiuQin(String zhiFuStar, int palaceNum) {
     int starIdx = getStarIndex(zhiFuStar);
     int palaceIdx = palaceNum - 1;
-    if (palaceIdx < 0 || palaceIdx > 8)
-      palaceIdx = 0;
-    if (starIdx < 0 || starIdx >= 9)
-      return '';
-    return _starToPalaceLiuQinTable[palaceIdx][starIdx];
+    if (palaceIdx < 0 || palaceIdx > 8) palaceIdx = 0;
+    if (starIdx < 0 || starIdx >= 9) return '';
+    return starToPalaceLiuQinTable[palaceIdx][starIdx];
   }
 
-  // ========================================
-  // 宮對宮六親計算（用於 B3 - 情況2：其他八宮）
-  // 邏輯：值符宮（他）vs 目標宮（我）
-  // ========================================
-
-  /// 獲取宮的五行
-  static String _getPalaceWuXing(
-    int palaceNum,
-  ) {
-    if (palaceNum == 1) return '水'; // 坎
-    if (palaceNum == 9) return '火'; // 離
-    if (palaceNum == 3 || palaceNum == 4)
-      return '木'; // 震、巽
-    if (palaceNum == 6 || palaceNum == 7)
-      return '金'; // 乾、兌
-    if (palaceNum == 2 ||
-        palaceNum == 5 ||
-        palaceNum == 8)
-      return '土'; // 坤、中、艮
+  static String _getPalaceWuXing(int palaceNum) {
+    if (palaceNum == 1) return '水';
+    if (palaceNum == 9) return '火';
+    if (palaceNum == 3 || palaceNum == 4) return '木';
+    if (palaceNum == 6 || palaceNum == 7) return '金';
+    if (palaceNum == 2 || palaceNum == 5 || palaceNum == 8) return '土';
     return '土';
   }
 
-  /// 五行相生
   static bool _sheng(String a, String b) {
-    return (a == '木' && b == '火') ||
-        (a == '火' && b == '土') ||
-        (a == '土' && b == '金') ||
-        (a == '金' && b == '水') ||
-        (a == '水' && b == '木');
+    return (a == '木' && b == '火') || (a == '火' && b == '土') ||
+        (a == '土' && b == '金') || (a == '金' && b == '水') || (a == '水' && b == '木');
   }
 
-  /// 五行相克
   static bool _ke(String a, String b) {
-    return (a == '木' && b == '土') ||
-        (a == '土' && b == '水') ||
-        (a == '水' && b == '火') ||
-        (a == '火' && b == '金') ||
-        (a == '金' && b == '木');
+    return (a == '木' && b == '土') || (a == '土' && b == '水') ||
+        (a == '水' && b == '火') || (a == '火' && b == '金') || (a == '金' && b == '木');
   }
 
-  /// 核心方法：宮對宮六親（用於 B3 - 其他宮）
-  /// [sourcePalaceNum]: 值符宮（源/他）
-  /// [targetPalaceNum]: 目標宮（目標/我）
-  static String getPalaceToPalaceLiuQin(
-    int sourcePalaceNum,
-    int targetPalaceNum,
-  ) {
-    String sourceWx = _getPalaceWuXing(
-      sourcePalaceNum,
-    ); // 我 (值符宮)
-    String targetWx = _getPalaceWuXing(
-      targetPalaceNum,
-    ); // 他 (目標宮)
-
+  static String getPalaceToPalaceLiuQin(int sourcePalaceNum, int targetPalaceNum) {
+    String sourceWx = _getPalaceWuXing(sourcePalaceNum);
+    String targetWx = _getPalaceWuXing(targetPalaceNum);
     if (sourceWx == targetWx) return '兄弟';
-    if (_sheng(sourceWx, targetWx))
-      return '子孫'; // 🌟 修正：我生他 = 子孫
-    if (_sheng(targetWx, sourceWx))
-      return '父母'; //  修正：他生我 = 父母
-    if (_ke(sourceWx, targetWx))
-      return '妻財'; // 🌟 修正：我剋他 = 妻財
-    if (_ke(targetWx, sourceWx))
-      return '官鬼'; // 🌟 修正：他剋我 = 官鬼
+    if (_sheng(sourceWx, targetWx)) return '子孫';
+    if (_sheng(targetWx, sourceWx)) return '父母';
+    if (_ke(sourceWx, targetWx)) return '妻財';
+    if (_ke(targetWx, sourceWx)) return '官鬼';
     return '兄弟';
   }
 
-  // ========================================
-  // 歸藏查表 - 表一：宮卦 + 門 → 卦象
-  // ========================================
-  static const Map<
-    String,
-    Map<String, String>
-  >
-  _guicangTable1 = {
-    '坎': {
-      '休': '艮',
-      '死': '離',
-      '傷': '巽',
-      '杜': '乾',
-      '中': '坎',
-      '開': '坤',
-      '驚': '震',
-      '生': '坎',
-      '景': '兌',
-    },
-    '坤': {
-      '休': '巽',
-      '死': '乾',
-      '傷': '艮',
-      '杜': '離',
-      '中': '坤',
-      '開': '坎',
-      '驚': '兌',
-      '生': '坤',
-      '景': '震',
-    },
-    '震': {
-      '休': '乾',
-      '死': '巽',
-      '傷': '離',
-      '杜': '艮',
-      '中': '震',
-      '開': '兌',
-      '驚': '坎',
-      '生': '震',
-      '景': '坤',
-    },
-    '巽': {
-      '休': '坤',
-      '死': '震',
-      '傷': '坎',
-      '杜': '兌',
-      '中': '巽',
-      '開': '艮',
-      '驚': '離',
-      '生': '巽',
-      '景': '乾',
-    },
-    '中': {
-      '休': '巽',
-      '死': '乾',
-      '傷': '艮',
-      '杜': '離',
-      '中': '坤',
-      '開': '坎',
-      '驚': '兌',
-      '生': '坤',
-      '景': '震',
-    },
-    '乾': {
-      '休': '震',
-      '死': '坤',
-      '傷': '兌',
-      '杜': '坎',
-      '中': '乾',
-      '開': '離',
-      '驚': '艮',
-      '生': '乾',
-      '景': '巽',
-    },
-    '兌': {
-      '休': '離',
-      '死': '艮',
-      '傷': '乾',
-      '杜': '巽',
-      '中': '兌',
-      '開': '震',
-      '驚': '坤',
-      '生': '兌',
-      '景': '坎',
-    },
-    '艮': {
-      '休': '坎',
-      '死': '兌',
-      '傷': '坤',
-      '杜': '震',
-      '中': '艮',
-      '開': '巽',
-      '驚': '乾',
-      '生': '艮',
-      '景': '離',
-    },
-    '離': {
-      '休': '兌',
-      '死': '坎',
-      '傷': '震',
-      '杜': '坤',
-      '中': '離',
-      '開': '乾',
-      '驚': '巽',
-      '生': '離',
-      '景': '艮',
-    },
-  };
-
-  // ========================================
-  // 九神六親查表 (用於 L1/liuQin1)
-  // ========================================
-  /// 九神六親查表
-  /// 橫軸：日干 (0:甲乙, 1:丙丁, 2:戊己, 3:庚辛, 4:壬)
-  /// 縱軸：九神 (0:符, 1:蛇, 2:陰, 3:青, 4:虎, 5:玄, 6:雀, 7:天, 8:地)
-  static const List<List<String>>
-  godLiuQinTable = [
-    // 執符
-    ['兄弟', '父母', '官鬼', '妻財', '子孫'],
-    // 蛇
-    ['妻財', '子孫', '兄弟', '父母', '官鬼'],
-    // 太陰
-    ['父母', '官鬼', '妻財', '子孫', '兄弟'],
-    // 青龍
-    ['兄弟', '父母', '官鬼', '妻財', '子孫'],
-    // 白虎
-    ['官鬼', '妻財', '子孫', '兄弟', '父母'],
-    // 玄武
-    ['父母', '官鬼', '妻財', '子孫', '兄弟'],
-    // 朱雀
-    ['子孫', '兄弟', '父母', '官鬼', '妻財'],
-    // 九天
-    ['官鬼', '妻財', '子孫', '兄弟', '父母'],
-    // 九地
-    ['子孫', '兄弟', '父母', '官鬼', '妻財'],
-  ];
-
-  /// 獲取九神索引 (0-8)
   static int getGodIndex(String god) {
-    const gods = [
-      '符',
-      '蛇',
-      '陰',
-      '青',
-      '虎',
-      '玄',
-      '雀',
-      '天',
-      '地',
-    ];
+    const gods = ['符', '蛇', '陰', '青', '虎', '玄', '雀', '天', '地'];
     int index = gods.indexOf(god);
     return index >= 0 ? index : 0;
   }
 
-  /// 核心方法：根據九神和日干獲取六親 (用於 L1 / liuQin1)
-  static String getGodLiuQin(
-    String god,
-    String dayGan,
-  ) {
+  static String getGodLiuQin(String god, String dayGan) {
     int godIdx = getGodIndex(god);
     int ganIdx = getDayGanIndex(dayGan);
-    // 邊界檢查
-    if (godIdx < 0 ||
-        godIdx >= godLiuQinTable.length)
-      return '';
-    if (ganIdx < 0 || ganIdx >= 5)
-      return '';
+    if (godIdx < 0 || godIdx >= godLiuQinTable.length) return '';
+    if (ganIdx < 0 || ganIdx >= 5) return '';
     return godLiuQinTable[godIdx][ganIdx];
   }
 
-  // 在 DivinationService 類別中加入這段
-  static const List<List<String>>
-  yinGanLiuQinTable = [
-    // 日干 甲乙 (索引 0) -> 引干: 甲乙, 丙丁, 戊己, 庚辛, 壬癸
-    ['兄弟', '子孫', '妻財', '官鬼', '父母'],
-    // 日干 丙丁 (索引 1)
-    ['父母', '兄弟', '子孫', '妻財', '官鬼'],
-    // 日干 戊己 (索引 2)
-    ['官鬼', '父母', '兄弟', '子孫', '妻財'],
-    // 日干 庚辛 (索引 3)
-    ['妻財', '官鬼', '父母', '兄弟', '子孫'],
-    // 日干 壬癸 (索引 4)
-    ['子孫', '妻財', '官鬼', '父母', '兄弟'],
-  ];
-
-  static String getYinGanLiuQin(
-    String yinGan,
-    String dayGan,
-  ) {
+  static String getYinGanLiuQin(String yinGan, String dayGan) {
     int dayIdx = getDayGanIndex(dayGan);
     int yinIdx = getDayGanIndex(yinGan);
-    if (dayIdx < 0 || dayIdx >= 5)
-      return '';
-    if (yinIdx < 0 || yinIdx >= 5)
-      return '';
-    //  關鍵：第一維是日干，第二維是引干
+    if (dayIdx < 0 || dayIdx >= 5) return '';
+    if (yinIdx < 0 || yinIdx >= 5) return '';
     return yinGanLiuQinTable[dayIdx][yinIdx];
   }
 
-  // ========================================
-  // 強弱查表 (用於 R6/qiangRuo)
-  // ========================================
-  /// 強弱查表
-  /// 橫軸：日支分組 (0:亥子, 1:寅卯, 2:巳午, 3:申酉, 4:丑辰未戌)
-  /// 縱軸：九星 (0:蓬, 1:芮, 2:沖, 3:輔, 4:禽, 5:心, 6:柱, 7:任, 8:英)
-  static const List<List<String>>
-  qiangRuoTable = [
-    // 天蓬
-    ['奮進', '冒險', '貪婪', '勇敢', '盜賊'],
-    // 天芮
-    ['弱化', '疾病', '養育', '兄弟', '修道'],
-    // 天沖
-    ['衝擊', '穿突', '鍛練', '爭鬥', '煩躁'],
-    // 天輔
-    ['文化', '優雅', '學習', '寡斷', '虛名'],
-    // 天禽
-    ['保守', '失能', '權勢', '平庸', '中正'],
-    // 天心
-    ['教條', '守舊', '沉迷', '信仰', '主義'],
-    // 天柱
-    ['堅持', '耗損', '爭奪', '不移', '正軌'],
-    // 天任
-    ['散財', '拮据', '結夥', '施捨', '承當'],
-    // 天英
-    ['敗家', '熱絡', '顯耀', '舖張', '禮貌'],
-  ];
-
-  /// 獲取日支分組索引 (0-4)
   static int getDayZhiIndex(String zhi) {
     if (['亥', '子'].contains(zhi)) return 0;
     if (['寅', '卯'].contains(zhi)) return 1;
     if (['巳', '午'].contains(zhi)) return 2;
     if (['申', '酉'].contains(zhi)) return 3;
-    if (['丑', '辰', '未', '戌'].contains(zhi))
-      return 4;
+    if (['丑', '辰', '未', '戌'].contains(zhi)) return 4;
     return 0;
   }
 
-  /// 核心方法：根據九星和日支獲取強弱文字 (用於 R6 / qiangRuo)
-  static String getQiangRuo(
-    String star,
-    String dayZhi,
-  ) {
+  static String getQiangRuo(String star, String dayZhi) {
     int starIdx = getStarIndex(star);
     int zhiIdx = getDayZhiIndex(dayZhi);
-    if (starIdx < 0 ||
-        starIdx >= qiangRuoTable.length)
-      return '';
-    if (zhiIdx < 0 || zhiIdx >= 5)
-      return '';
+    if (starIdx < 0 || starIdx >= qiangRuoTable.length) return '';
+    if (zhiIdx < 0 || zhiIdx >= 5) return '';
     return qiangRuoTable[starIdx][zhiIdx];
   }
 
-  // ========================================
-  // 天干+日支 光譜查表 (用於 L2, L3, R2)
-  // ========================================
-  /// 天干+日支 光譜對照表
-  /// 橫軸：日支分組 (0:亥子, 1:寅卯, 2:巳午, 3:申酉, 4:丑辰未戌)
-  /// 縱軸：十天干
-  static const List<List<String>>
-  _tianGanRiZhiTable = [
-    // 甲
-    ['尊貴', '掌權', '首領', '迫害', '剛愎'],
-    // 乙
-    ['藝術', '醫藥', '柔和', '做作', '攀附'],
-    // 丙
-    ['私通', '權威', '名望', '曖昧', '顯眼'],
-    // 丁
-    ['陷害', '才華', '技術', '詭計', '機巧'],
-    // 戊
-    ['迂腐', '愚昧', '雄厚', '突出', '積累'],
-    // 己
-    ['自閉', '阻礙', '謀略', '心機', '細心'],
-    // 庚
-    ['把守', '阻擋', '斬殺', '喝令', '領軍'],
-    // 辛
-    ['自律', '挑剔', '淘汰', '潔淨', '珠寶'],
-    // 壬
-    ['收束', '流變', '分枝', '主流', '紊亂'],
-    // 癸
-    ['境界', '濕潤', '停滯', '玄炁', '污濁'],
-  ];
-
-  /// 獲取天干索引 (0-9)
   static int getTianGanIndex(String gan) {
-    const gans = [
-      '甲',
-      '乙',
-      '丙',
-      '丁',
-      '戊',
-      '己',
-      '庚',
-      '辛',
-      '壬',
-      '癸',
-    ];
-    int index = gans.indexOf(gan);
+    int index = allHeavenlyStems.indexOf(gan);
     return index >= 0 ? index : 0;
   }
 
-  /// 核心方法：根據天干與日支獲取光譜文字 (用於 L2, L3, R2)
-  static String getTianGanRiZhiGuangPu(
-    String gan,
-    String dayZhi,
-  ) {
+  static String getTianGanRiZhiGuangPu(String gan, String dayZhi) {
     int ganIdx = getTianGanIndex(gan);
     int zhiIdx = getDayZhiIndex(dayZhi);
-
-    if (ganIdx < 0 ||
-        ganIdx >= _tianGanRiZhiTable.length)
-      return '';
-    if (zhiIdx < 0 || zhiIdx >= 5)
-      return '';
-
-    return _tianGanRiZhiTable[ganIdx][zhiIdx];
+    if (ganIdx < 0 || ganIdx >= tianGanRiZhiTable.length) return '';
+    if (zhiIdx < 0 || zhiIdx >= 5) return '';
+    return tianGanRiZhiTable[ganIdx][zhiIdx];
   }
 
-  // ========================================
-  // 門+日支 光譜查表 (用於 R4)
-  // ========================================
-  /// 門+日支 光譜對照表
-  /// 橫軸：日支分組 (0:亥子, 1:寅卯, 2:巳午, 3:申酉, 4:丑辰未戌)
-  /// 縱軸：九門
-  static const List<List<String>>
-  _menRiZhiTable = [
-    // 休門
-    ['優雅', '閒逸', '平和', '頹廢', '懶散'],
-    // 死門
-    ['憂懼', '僵死', '震懾', '恐嚇', '威脅'],
-    // 傷門
-    ['損失', '傷逃', '潰敗', '掠奪', '攻取'],
-    // 杜門
-    ['秘技', '遮掩', '隱藏', '寶藏', '沉沒'],
-    // 中門
-    ['平衡', '守成', '圍困', '樞鈕', '玄關'],
-    // 開門
-    ['解散', '廣闊', '展開', '缺漏', '通道'],
-    // 驚門
-    ['糾紛', '鬥訟', '炫目', '吵鬧', '吸引'],
-    // 生門
-    ['多產', '虛浮', '泛濫', '漫延', '生旺'],
-    // 景門
-    ['亮麗', '招引', '公開', '自曝', '舉報'],
-  ];
-
-  /// 獲取門的索引 (0-8)
   static int getMenIndex(String men) {
-    const mens = [
-      '休',
-      '死',
-      '傷',
-      '杜',
-      '中',
-      '開',
-      '驚',
-      '生',
-      '景',
-    ];
-    int index = mens.indexOf(men);
+    int index = doorList.indexOf(men);
     return index >= 0 ? index : 0;
   }
 
-  /// 核心方法：根據門與日支獲取光譜文字 (用於 R4)
-  static String getMenRiZhiGuangPu(
-    String men,
-    String dayZhi,
-  ) {
+  static String getMenRiZhiGuangPu(String men, String dayZhi) {
     int menIdx = getMenIndex(men);
     int zhiIdx = getDayZhiIndex(dayZhi);
-
-    if (menIdx < 0 ||
-        menIdx >= _menRiZhiTable.length)
-      return '';
-    if (zhiIdx < 0 || zhiIdx >= 5)
-      return '';
-
-    return _menRiZhiTable[menIdx][zhiIdx];
+    if (menIdx < 0 || menIdx >= menRiZhiTable.length) return '';
+    if (zhiIdx < 0 || zhiIdx >= 5) return '';
+    return menRiZhiTable[menIdx][zhiIdx];
   }
 
-  // ========================================
-  // 歸藏查表 - 表二：卦象 + 旺衰 → 文字
-  // ========================================
-  static const List<List<String>>
-  _guicangTable2 = [
-    ['智慧', '沉思', '困惑', '詭詐', '欺騙'],
-    ['慈愛', '忠厚', '憨實', '遲鈍', '弱智'],
-    ['迅猛', '捷疾', '速應', '碰撞', '失控'],
-    ['空靈', '飄逸', '美貌', '粉飾', '爭諉'],
-    ['神祕', '冥引', '律令', '反思', '叛逆'],
-    ['絕色', '迷魅', '妝容', '瑕疵', '膺品'],
-    ['穩重', '內歛', '自律', '僵化', '死硬'],
-    ['文明', '美麗', '喜悅', '興奮', '暴躁'],
-  ];
-
-  static String getPalaceGuaName(
-    int palaceNum,
-  ) {
-    const map = {
-      1: '坎',
-      2: '坤',
-      3: '震',
-      4: '巽',
-      5: '中',
-      6: '乾',
-      7: '兌',
-      8: '艮',
-      9: '離',
-    };
+  static String getPalaceGuaName(int palaceNum) {
+    const map = {1: '坎', 2: '坤', 3: '震', 4: '巽', 5: '中', 6: '乾', 7: '兌', 8: '艮', 9: '離'};
     return map[palaceNum] ?? '坎';
   }
 
-  static int getWangShuaiColumnIndex(
-    String wangShuai,
-  ) {
+  static int getWangShuaiColumnIndex(String wangShuai) {
     switch (wangShuai) {
-      case '旺':
-        return 0;
-      case '相':
-      case '廢':
-        return 1;
-      case '胎':
-      case '休':
-        return 2;
-      case '沒':
-      case '囚':
-        return 3;
-      case '死':
-        return 4;
-      default:
-        return 0;
+      case '旺': return 0;
+      case '相': case '廢': return 1;
+      case '胎': case '休': return 2;
+      case '沒': case '囚': return 3;
+      case '死': return 4;
+      default: return 0;
     }
   }
 
-  static int _getGuaXiangIndex(
-    String guaXiang,
-  ) {
-    const guas = [
-      '坎',
-      '坤',
-      '震',
-      '巽',
-      '乾',
-      '兌',
-      '艮',
-      '離',
-    ];
+  static int _getGuaXiangIndex(String guaXiang) {
+    const guas = ['坎', '坤', '震', '巽', '乾', '兌', '艮', '離'];
     return guas.indexOf(guaXiang);
   }
 
-  /// 核心方法：計算歸藏（用於 R3/liuQin3）
-  static String calculateGuiCang({
-    required int palaceNum,
-    required String door,
-    required String wangShuai,
-  }) {
-    String palaceGua = getPalaceGuaName(
-      palaceNum,
-    );
-    String? guaXiang =
-        _guicangTable1[palaceGua]?[door];
+  static String calculateGuiCang({required int palaceNum, required String door, required String wangShuai}) {
+    String palaceGua = getPalaceGuaName(palaceNum);
+    String? guaXiang = guicangTable1[palaceGua]?[door];
     if (guaXiang == null) return '歸藏';
-    int colIndex = getWangShuaiColumnIndex(
-      wangShuai,
-    );
-    int rowIndex = _getGuaXiangIndex(
-      guaXiang,
-    );
-    if (rowIndex < 0 ||
-        rowIndex >= _guicangTable2.length)
-      return '歸藏';
-    if (colIndex < 0 || colIndex >= 5)
-      return '歸藏';
-    return _guicangTable2[rowIndex][colIndex];
+    int colIndex = getWangShuaiColumnIndex(wangShuai);
+    int rowIndex = _getGuaXiangIndex(guaXiang);
+    if (rowIndex < 0 || rowIndex >= guicangTable2.length) return '歸藏';
+    if (colIndex < 0 || colIndex >= 5) return '歸藏';
+    return guicangTable2[rowIndex][colIndex];
   }
-
-  static String calculateGuangPu({
-    required String star,
-    required String door,
-    required String gan,
-  }) => '光譜';
-
-  static String calculateQiangRuo({
-    required String wangShuai,
-  }) => '強弱';
 }
 ===== J:\Projects\hide_commander\lib\services\dunjia_calculator.dart =====
 // lib/services/dunjia_calculator.dart
@@ -2483,176 +1707,25 @@ import 'shen_sha_service.dart';
 import 'solar_term_calculator.dart';
 
 class DunjiaCalculator {
-  static const List<int> _luoShuPath = [
-    5,
-    6,
-    7,
-    8,
-    9,
-    1,
-    2,
-    3,
-    4,
-  ];
-  static const List<int> _uiOrder = [
-    4,
-    9,
-    2,
-    3,
-    5,
-    7,
-    8,
-    1,
-    6,
-  ];
-  static const List<String> _godsYang = [
-    '符',
-    '蛇',
-    '陰',
-    '青',
-    '虎',
-    '玄',
-    '雀',
-    '天',
-    '地',
-  ];
-  static const List<String> _godsYin = [
-    '符',
-    '陰',
-    '蛇',
-    '青',
-    '虎',
-    '玄',
-    '雀',
-    '地',
-    '天',
-  ];
-  static const List<String> _stars = [
-    '蓬',
-    '芮',
-    '沖',
-    '輔',
-    '禽',
-    '心',
-    '柱',
-    '任',
-    '英',
-  ];
-  static const List<String> _doors = [
-    '休',
-    '死',
-    '傷',
-    '杜',
-    '中',
-    '開',
-    '驚',
-    '生',
-    '景',
-  ];
-  static const List<String> _stems = [
-    '戊',
-    '己',
-    '庚',
-    '辛',
-    '壬',
-    '癸',
-    '乙',
-    '丙',
-    '丁',
-  ];
-  static const List<String>
-  _allHeavenlyStems = [
-    '甲',
-    '乙',
-    '丙',
-    '丁',
-    '戊',
-    '己',
-    '庚',
-    '辛',
-    '壬',
-    '癸',
-  ];
-  static const List<String>
-  _earthlyBranches = [
-    '子',
-    '丑',
-    '寅',
-    '卯',
-    '辰',
-    '巳',
-    '午',
-    '未',
-    '申',
-    '酉',
-    '戌',
-    '亥',
-  ];
+  static const List<int> _luoShuPath = [5, 6, 7, 8, 9, 1, 2, 3, 4];
+  static const List<int> _uiOrder = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+  static const List<String> _godsYang = ['符', '蛇', '陰', '青', '虎', '玄', '雀', '天', '地'];
+  static const List<String> _godsYin = ['符', '陰', '蛇', '青', '虎', '玄', '雀', '地', '天'];
+  static const List<String> _stars = ['蓬', '芮', '沖', '輔', '禽', '心', '柱', '任', '英'];
+  static const List<String> _doors = ['休', '死', '傷', '杜', '中', '開', '驚', '生', '景'];
+  static const List<String> _stems = ['戊', '己', '庚', '辛', '壬', '癸', '乙', '丙', '丁'];
+  static const List<String> _allHeavenlyStems = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  static const List<String> _earthlyBranches = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
   static const List<String> _sixtyJiaZi = [
-    '甲子',
-    '乙丑',
-    '丙寅',
-    '丁卯',
-    '戊辰',
-    '己巳',
-    '庚午',
-    '辛未',
-    '壬申',
-    '癸酉',
-    '甲戌',
-    '乙亥',
-    '丙子',
-    '丁丑',
-    '戊寅',
-    '己卯',
-    '庚辰',
-    '辛巳',
-    '壬午',
-    '癸未',
-    '甲申',
-    '乙酉',
-    '丙戌',
-    '丁亥',
-    '戊子',
-    '己丑',
-    '庚寅',
-    '辛卯',
-    '壬辰',
-    '癸巳',
-    '甲午',
-    '乙未',
-    '丙申',
-    '丁酉',
-    '戊戌',
-    '己亥',
-    '庚子',
-    '辛丑',
-    '壬寅',
-    '癸卯',
-    '甲辰',
-    '乙巳',
-    '丙午',
-    '丁未',
-    '戊申',
-    '己酉',
-    '庚戌',
-    '辛亥',
-    '壬子',
-    '癸丑',
-    '甲寅',
-    '乙卯',
-    '丙辰',
-    '丁巳',
-    '戊午',
-    '己未',
-    '庚申',
-    '辛酉',
-    '壬戌',
-    '癸亥',
+    '甲子', '乙丑', '丙寅', '丁卯', '戊辰', '己巳', '庚午', '辛未', '壬申', '癸酉',
+    '甲戌', '乙亥', '丙子', '丁丑', '戊寅', '己卯', '庚辰', '辛巳', '壬午', '癸未',
+    '甲申', '乙酉', '丙戌', '丁亥', '戊子', '己丑', '庚寅', '辛卯', '壬辰', '癸巳',
+    '甲午', '乙未', '丙申', '丁酉', '戊戌', '己亥', '庚子', '辛丑', '壬寅', '癸卯',
+    '甲辰', '乙巳', '丙午', '丁未', '戊申', '己酉', '庚戌', '辛亥', '壬子', '癸丑',
+    '甲寅', '乙卯', '丙辰', '丁巳', '戊午', '己未', '庚申', '辛酉', '壬戌', '癸亥',
   ];
 
-  static List<DunjiaCellModel>
-  generateBoard({
+  static List<DunjiaCellModel> generateBoard({
     required bool isYangDun,
     required int juNumber,
     String timeGanZhi = '甲子',
@@ -2664,68 +1737,25 @@ class DunjiaCalculator {
     String timeStem = timeGanZhi[0];
     if (timeStem == '甲') timeStem = '癸';
 
-    final earthBoard = _buildEarthBoard(
-      juNumber,
-      isYangDun,
-    );
-    final wangShuaiMap =
-        SolarTermCalculator.calculateWangShuai(
-          solarLongitude,
-        );
+    final earthBoard = _buildEarthBoard(juNumber, isYangDun);
+    final wangShuaiMap = SolarTermCalculator.calculateWangShuai(solarLongitude);
 
-    int zhiShiPalace =
-        earthBoard.indexOf(timeStem) + 1;
+    int zhiShiPalace = earthBoard.indexOf(timeStem) + 1;
     if (zhiShiPalace == 0) zhiShiPalace = 5;
 
-    int zhiFuPalace = _findZhiFuPalace(
-      timeGanZhi,
-      earthBoard,
-      isYangDun,
-    );
-    final godsBoard = _arrangeGods(
-      zhiFuPalace,
-      isYangDun,
-    );
-    final starsBoard = _arrangeStars(
-      earthBoard,
-      zhiFuPalace,
-      isYangDun,
-    );
+    int zhiFuPalace = _findZhiFuPalace(timeGanZhi, earthBoard, isYangDun);
+    final godsBoard = _arrangeGods(zhiFuPalace, isYangDun);
+    final starsBoard = _arrangeStars(earthBoard, zhiFuPalace, isYangDun);
 
-    String trueXunShouYi = _getXunShouYi(
-      timeGanZhi,
-    );
-    final heavenStemsBoard =
-        _arrangeHeavenStems(
-          earthBoard,
-          timeStem,
-          trueXunShouYi,
-          isYangDun,
-        );
-    final doorsBoard = _arrangeDoors(
-      earthBoard,
-      timeStem,
-      trueXunShouYi,
-      isYangDun,
-    );
+    String trueXunShouYi = _getXunShouYi(timeGanZhi);
+    final heavenStemsBoard = _arrangeHeavenStems(earthBoard, timeStem, trueXunShouYi, isYangDun);
+    final doorsBoard = _arrangeDoors(earthBoard, timeStem, trueXunShouYi, isYangDun);
 
-    int moonPalace = _calculateMoonPalace(
-      moonLongitude,
-      midheavenLongitude,
-    );
-    final yinGanBoard = _arrangeYinGan(
-      timeStem,
-      moonPalace,
-      isYangDun,
-    );
+    int moonPalace = _calculateMoonPalace(moonLongitude, midheavenLongitude);
+    final yinGanBoard = _arrangeYinGan(timeStem, moonPalace, isYangDun);
 
-    final shenSha =
-        ShenShaService.calculateShenSha(
-          timeGanZhi,
-        );
-    final liuQinMap = _calculateLiuQin(
-      timeGanZhi,
-    );
+    final shenSha = ShenShaService.calculateShenSha(timeGanZhi);
+    final liuQinMap = _calculateLiuQin(timeGanZhi);
 
     return _mergeToCells(
       earthBoard,
@@ -2747,193 +1777,84 @@ class DunjiaCalculator {
     );
   }
 
-  static Map<int, String>
-  _arrangeHeavenStems(
-    List<String> earthBoard,
-    String timeStem,
-    String trueXunShouYi,
-    bool isYangDun,
-  ) {
+  static Map<int, String> _arrangeHeavenStems(List<String> earthBoard, String timeStem, String trueXunShouYi, bool isYangDun) {
     Map<int, String> heavenStems = {};
-    int xunShouIndex = _stems.indexOf(
-      trueXunShouYi,
-    );
-    List<String> stemSequence = _rotateList(
-      _stems,
-      xunShouIndex,
-    );
-    int timeStemPalace =
-        earthBoard.indexOf(timeStem) + 1;
-    if (timeStemPalace == 0)
-      timeStemPalace = 5;
-    final flyingOrder =
-        _getLuoShuFlyingOrder(
-          timeStemPalace,
-          isYangDun,
-        );
-    for (int i = 0; i < 9; i++)
-      heavenStems[flyingOrder[i]] =
-          stemSequence[i];
+    int xunShouIndex = _stems.indexOf(trueXunShouYi);
+    List<String> stemSequence = _rotateList(_stems, xunShouIndex);
+    int timeStemPalace = earthBoard.indexOf(timeStem) + 1;
+    if (timeStemPalace == 0) timeStemPalace = 5;
+    final flyingOrder = _getLuoShuFlyingOrder(timeStemPalace, isYangDun);
+    for (int i = 0; i < 9; i++) heavenStems[flyingOrder[i]] = stemSequence[i];
     return heavenStems;
   }
 
-  static Map<int, String> _arrangeDoors(
-    List<String> earthBoard,
-    String timeStem,
-    String trueXunShouYi,
-    bool isYangDun,
-  ) {
+  static Map<int, String> _arrangeDoors(List<String> earthBoard, String timeStem, String trueXunShouYi, bool isYangDun) {
     Map<int, String> doors = {};
-    int timeStemPalace =
-        earthBoard.indexOf(timeStem) + 1;
-    if (timeStemPalace == 0)
-      timeStemPalace = 5;
-    int xunShouPalace =
-        earthBoard.indexOf(trueXunShouYi) +
-        1;
-    if (xunShouPalace == 0)
-      xunShouPalace = 1;
-    String zhiShiDoor =
-        _doors[xunShouPalace - 1];
-    int zhiShiIndex = _doors.indexOf(
-      zhiShiDoor,
-    );
-    List<String> doorSequence = _rotateList(
-      _doors,
-      zhiShiIndex,
-    );
-    final flyingOrder =
-        _getLuoShuFlyingOrder(
-          timeStemPalace,
-          isYangDun,
-        );
-    for (int i = 0; i < 9; i++)
-      doors[flyingOrder[i]] =
-          doorSequence[i];
+    int timeStemPalace = earthBoard.indexOf(timeStem) + 1;
+    if (timeStemPalace == 0) timeStemPalace = 5;
+    int xunShouPalace = earthBoard.indexOf(trueXunShouYi) + 1;
+    if (xunShouPalace == 0) xunShouPalace = 1;
+    String zhiShiDoor = _doors[xunShouPalace - 1];
+    int zhiShiIndex = _doors.indexOf(zhiShiDoor);
+    List<String> doorSequence = _rotateList(_doors, zhiShiIndex);
+    final flyingOrder = _getLuoShuFlyingOrder(timeStemPalace, isYangDun);
+    for (int i = 0; i < 9; i++) doors[flyingOrder[i]] = doorSequence[i];
     return doors;
   }
 
-  static int _findZhiFuPalace(
-    String timeGanZhi,
-    List<String> earthBoard,
-    bool isYangDun,
-  ) {
-    int currentIndex = _sixtyJiaZi.indexOf(
-      timeGanZhi,
-    );
-    if (currentIndex == -1)
-      currentIndex = 0;
-    int xunIndex =
-        (currentIndex ~/ 10) * 10;
-    String xunYi = _getXunYiByXunIndex(
-      xunIndex,
-    );
-    int xunPalace =
-        earthBoard.indexOf(xunYi) + 1;
+  static int _findZhiFuPalace(String timeGanZhi, List<String> earthBoard, bool isYangDun) {
+    int currentIndex = _sixtyJiaZi.indexOf(timeGanZhi);
+    if (currentIndex == -1) currentIndex = 0;
+    int xunIndex = (currentIndex ~/ 10) * 10;
+    String xunYi = _getXunYiByXunIndex(xunIndex);
+    int xunPalace = earthBoard.indexOf(xunYi) + 1;
     if (xunPalace == 0) xunPalace = 1;
     int steps = currentIndex - xunIndex;
-    return _flySteps(
-      xunPalace,
-      steps,
-      isYangDun,
-    );
+    return _flySteps(xunPalace, steps, isYangDun);
   }
 
-  static String _getXunYiByXunIndex(
-    int xunIndex,
-  ) {
-    const List<String> xunYiMap = [
-      '戊',
-      '己',
-      '庚',
-      '辛',
-      '壬',
-      '癸',
-    ];
+  static String _getXunYiByXunIndex(int xunIndex) {
+    const List<String> xunYiMap = ['戊', '己', '庚', '辛', '壬', '癸'];
     return xunYiMap[xunIndex ~/ 10];
   }
 
-  static int _flySteps(
-    int startPalace,
-    int steps,
-    bool isYangDun,
-  ) {
-    int startIndex = _luoShuPath.indexOf(
-      startPalace,
-    );
-    int targetIndex = isYangDun
-        ? (startIndex + steps) % 9
-        : (startIndex - steps + 90) % 9;
+  static int _flySteps(int startPalace, int steps, bool isYangDun) {
+    int startIndex = _luoShuPath.indexOf(startPalace);
+    int targetIndex = isYangDun ? (startIndex + steps) % 9 : (startIndex - steps + 90) % 9;
     return _luoShuPath[targetIndex];
   }
 
-  static List<String> _buildEarthBoard(
-    int ju,
-    bool isYang,
-  ) {
+  static List<String> _buildEarthBoard(int ju, bool isYang) {
     List<String> board = List.filled(9, '');
     int startIdx = ju - 1;
     for (int i = 0; i < 9; i++) {
-      int palaceIdx = isYang
-          ? (startIdx + i) % 9
-          : (startIdx - i + 9) % 9;
+      int palaceIdx = isYang ? (startIdx + i) % 9 : (startIdx - i + 9) % 9;
       board[palaceIdx] = _stems[i];
     }
     return board;
   }
 
-  static Map<int, String> _arrangeGods(
-    int zhiFuPalace,
-    bool isYang,
-  ) {
+  static Map<int, String> _arrangeGods(int zhiFuPalace, bool isYang) {
     Map<int, String> gods = {};
-    final sequence = isYang
-        ? _godsYang
-        : _godsYin;
-    final flyingOrder =
-        _getLuoShuFlyingOrder(
-          zhiFuPalace,
-          isYang,
-        );
-    for (int i = 0; i < 9; i++)
-      gods[flyingOrder[i]] = sequence[i];
+    final sequence = isYang ? _godsYang : _godsYin;
+    final flyingOrder = _getLuoShuFlyingOrder(zhiFuPalace, isYang);
+    for (int i = 0; i < 9; i++) gods[flyingOrder[i]] = sequence[i];
     return gods;
   }
 
-  static Map<int, String> _arrangeStars(
-    List<String> earthBoard,
-    int zhiFuPalace,
-    bool isYang,
-  ) {
+  static Map<int, String> _arrangeStars(List<String> earthBoard, int zhiFuPalace, bool isYang) {
     Map<int, String> stars = {};
-    int wuPalaceIdx = earthBoard.indexOf(
-      '戊',
-    );
-    final flyingOrder =
-        _getLuoShuFlyingOrder(
-          zhiFuPalace,
-          isYang,
-        );
-    List<String> starSequence = _rotateList(
-      _stars,
-      wuPalaceIdx,
-    );
-    for (int i = 0; i < 9; i++)
-      stars[flyingOrder[i]] =
-          starSequence[i];
+    int wuPalaceIdx = earthBoard.indexOf('戊');
+    final flyingOrder = _getLuoShuFlyingOrder(zhiFuPalace, isYang);
+    List<String> starSequence = _rotateList(_stars, wuPalaceIdx);
+    for (int i = 0; i < 9; i++) stars[flyingOrder[i]] = starSequence[i];
     return stars;
   }
 
-  static int _calculateMoonPalace(
-    double moonLon,
-    double mcLon,
-  ) {
+  static int _calculateMoonPalace(double moonLon, double mcLon) {
     if (mcLon == 0.0) return 1;
-    double relativeLon =
-        (moonLon - mcLon + 360) % 360;
-    if (relativeLon >= 337.5 ||
-        relativeLon < 22.5)
-      return 9;
+    double relativeLon = (moonLon - mcLon + 360) % 360;
+    if (relativeLon >= 337.5 || relativeLon < 22.5) return 9;
     if (relativeLon < 67.5) return 4;
     if (relativeLon < 112.5) return 3;
     if (relativeLon < 157.5) return 8;
@@ -2943,55 +1864,28 @@ class DunjiaCalculator {
     return 2;
   }
 
-  static Map<int, String> _arrangeYinGan(
-    String timeStem,
-    int moonPalace,
-    bool isYang,
-  ) {
+  static Map<int, String> _arrangeYinGan(String timeStem, int moonPalace, bool isYang) {
     Map<int, String> yinGanBoard = {};
-    int timeStemIndex = _stems.indexOf(
-      timeStem,
-    );
-    if (timeStemIndex == -1)
-      timeStemIndex = 0;
-    List<String> stemSequence = _rotateList(
-      _stems,
-      timeStemIndex,
-    );
-    final flyingOrder =
-        _getLuoShuFlyingOrder(
-          moonPalace,
-          isYang,
-        );
-    for (int i = 0; i < 9; i++)
-      yinGanBoard[flyingOrder[i]] =
-          stemSequence[i];
+    int timeStemIndex = _stems.indexOf(timeStem);
+    if (timeStemIndex == -1) timeStemIndex = 0;
+    List<String> stemSequence = _rotateList(_stems, timeStemIndex);
+    final flyingOrder = _getLuoShuFlyingOrder(moonPalace, isYang);
+    for (int i = 0; i < 9; i++) yinGanBoard[flyingOrder[i]] = stemSequence[i];
     return yinGanBoard;
   }
 
-  static Map<int, List<String>>
-  _calculateLiuQin(String timeGanZhi) {
+  static Map<int, List<String>> _calculateLiuQin(String timeGanZhi) {
     Map<int, List<String>> liuQinMap = {};
     for (int i = 1; i <= 9; i++) {
       List<String> liuQin = [];
       for (int j = 0; j < 4; j++) {
         int liuQinIndex = (i + j) % 5;
         switch (liuQinIndex) {
-          case 0:
-            liuQin.add('妻財');
-            break;
-          case 1:
-            liuQin.add('父母');
-            break;
-          case 2:
-            liuQin.add('子孫');
-            break;
-          case 3:
-            liuQin.add('兄弟');
-            break;
-          case 4:
-            liuQin.add('官鬼');
-            break;
+          case 0: liuQin.add('妻財'); break;
+          case 1: liuQin.add('父母'); break;
+          case 2: liuQin.add('子孫'); break;
+          case 3: liuQin.add('兄弟'); break;
+          case 4: liuQin.add('官鬼'); break;
         }
       }
       liuQinMap[i] = liuQin;
@@ -2999,99 +1893,54 @@ class DunjiaCalculator {
     return liuQinMap;
   }
 
-  static List<int> _getLuoShuFlyingOrder(
-    int startPalace,
-    bool isYang,
-  ) {
+  static List<int> _getLuoShuFlyingOrder(int startPalace, bool isYang) {
     List<int> order = [];
-    int startIndex = _luoShuPath.indexOf(
-      startPalace,
-    );
+    int startIndex = _luoShuPath.indexOf(startPalace);
     for (int i = 0; i < 9; i++) {
-      int currentIndex = isYang
-          ? (startIndex + i) % 9
-          : (startIndex - i + 9) % 9;
+      int currentIndex = isYang ? (startIndex + i) % 9 : (startIndex - i + 9) % 9;
       order.add(_luoShuPath[currentIndex]);
     }
     return order;
   }
 
-  static String _getYangRenGanByTimeZhi(
-    String timeZhi,
-  ) {
+  static String _getYangRenGanByTimeZhi(String timeZhi) {
     switch (timeZhi) {
-      case '卯':
-        return '癸';
-      case '午':
-        return '丙';
-      case '酉':
-        return '庚';
-      case '子':
-        return '壬';
-      default:
-        return '';
+      case '卯': return '癸';
+      case '午': return '丙';
+      case '酉': return '庚';
+      case '子': return '壬';
+      default: return '';
     }
   }
 
-  static List<String> _getGongXingZhi(
-    int palaceNum,
-  ) {
+  static List<String> _getGongXingZhi(int palaceNum) {
     switch (palaceNum) {
-      case 1:
-        return ['卯'];
-      case 8:
-        return ['申', '未', '巳', '戌'];
-      case 3:
-        return ['子'];
-      case 4:
-        return ['寅', '申', '辰'];
-      case 9:
-        return ['午'];
-      case 2:
-        return ['戌', '巳', '丑', '寅'];
-      case 7:
-        return ['酉'];
-      case 6:
-        return ['亥', '丑', '未'];
-      default:
-        return [];
+      case 1: return ['卯'];
+      case 8: return ['申', '未', '巳', '戌'];
+      case 3: return ['子'];
+      case 4: return ['寅', '申', '辰'];
+      case 9: return ['午'];
+      case 2: return ['戌', '巳', '丑', '寅'];
+      case 7: return ['酉'];
+      case 6: return ['亥', '丑', '未'];
+      default: return [];
     }
   }
 
-  static int _getRuMuPalace(
-    String stem,
-    double solarLongitude,
-  ) {
-    bool isSpring =
-        (solarLongitude >= 315 ||
-        solarLongitude < 45);
-    bool isSummer =
-        (solarLongitude >= 45 &&
-        solarLongitude < 135);
-    bool isAutumn =
-        (solarLongitude >= 135 &&
-        solarLongitude < 225);
-    bool isWinter =
-    (solarLongitude >= 225 &&
-        solarLongitude < 315);
-
+  static int _getRuMuPalace(String stem, double solarLongitude) {
+    bool isSpring = (solarLongitude >= 315 || solarLongitude < 45);
+    bool isSummer = (solarLongitude >= 45 && solarLongitude < 135);
+    bool isAutumn = (solarLongitude >= 135 && solarLongitude < 225);
+    bool isWinter = (solarLongitude >= 225 && solarLongitude < 315);
     switch (stem) {
-      case '甲':
-        return 2;
-      case '乙':
-        return 6;
-      case '丙':
-        return 6;
-      case '丁':
-        return 8;
-      case '庚':
-        return 8;
-      case '辛':
-        return 4;
-      case '壬':
-        return 4;
-      case '癸':
-        return 2;
+      case '甲': return 2;
+      case '乙': return 6;
+      case '丙': return 6;
+      case '丁': return 8;
+      case '庚': return 8;
+      case '辛': return 4;
+      case '壬': return 4;
+      case '癸': return 2;
       case '戊':
         if (isSpring) return 2;
         if (isSummer) return 6;
@@ -3104,262 +1953,130 @@ class DunjiaCalculator {
         if (isAutumn) return 4;
         if (isWinter) return 2;
         return 2;
-      default:
-        return 0;
+      default: return 0;
     }
   }
 
-  static List<DunjiaCellModel>
-  _mergeToCells(
-    List<String> earth,
-    Map<int, String> gods,
-    Map<int, String> stars,
-    Map<int, String> heavenStems,
-    Map<int, String> doors,
-    Map<int, String> yinGan,
-    Map<String, String> shenSha,
-    Map<int, List<String>> liuQinMap,
-    String timeGanZhi,
-    Map<int, String> wangShuaiMap,
-    int zhiShiPalace,
-    String timeStem,
-    String dayGanZhi,
-    bool isYangDun,
-    int zhiFuPalace,
-    double solarLongitude,
-  ) {
+  static List<DunjiaCellModel> _mergeToCells(
+      List<String> earth,
+      Map<int, String> gods,
+      Map<int, String> stars,
+      Map<int, String> heavenStems,
+      Map<int, String> doors,
+      Map<int, String> yinGan,
+      Map<String, String> shenSha,
+      Map<int, List<String>> liuQinMap,
+      String timeGanZhi,
+      Map<int, String> wangShuaiMap,
+      int zhiShiPalace,
+      String timeStem,
+      String dayGanZhi,
+      bool isYangDun,
+      int zhiFuPalace,
+      double solarLongitude,
+      ) {
     List<DunjiaCellModel> cells = [];
-    String xunShou = _calculateXunShou(
-      timeGanZhi,
-    );
-    String xunShouYi = _getXunShouYi(
-      timeGanZhi,
-    );
-    int xunShouPalaceIndex = earth.indexOf(
-      xunShouYi,
-    );
-    int xunShouPalaceNum =
-        xunShouPalaceIndex + 1;
+    String xunShou = _calculateXunShou(timeGanZhi);
+    String xunShouYi = _getXunShouYi(timeGanZhi);
+    int xunShouPalaceIndex = earth.indexOf(xunShouYi);
+    int xunShouPalaceNum = xunShouPalaceIndex + 1;
+    int luoShuIndex = _luoShuPath.indexOf(xunShouPalaceNum);
+    int nextLuoShuIndex = isYangDun ? (luoShuIndex + 1) % 9 : (luoShuIndex - 1 + 9) % 9;
+    int yiKongPalaceNum = _luoShuPath[nextLuoShuIndex];
 
-    int luoShuIndex = _luoShuPath.indexOf(
-      xunShouPalaceNum,
-    );
-    int nextLuoShuIndex = isYangDun
-        ? (luoShuIndex + 1) % 9
-        : (luoShuIndex - 1 + 9) % 9;
-    int yiKongPalaceNum =
-        _luoShuPath[nextLuoShuIndex];
-
-    String timeZhi = timeGanZhi.length > 1
-        ? timeGanZhi[1]
-        : '子';
+    String timeZhi = timeGanZhi.length > 1 ? timeGanZhi[1] : '子';
     int yiMaPalaceNum = 0;
-    if (['寅', '午', '戌'].contains(timeZhi))
-      yiMaPalaceNum = 2;
-    else if ([
-      '巳',
-      '酉',
-      '丑',
-    ].contains(timeZhi))
-      yiMaPalaceNum = 6;
-    else if ([
-      '亥',
-      '卯',
-      '未',
-    ].contains(timeZhi))
-      yiMaPalaceNum = 4;
-    else if ([
-      '申',
-      '子',
-      '辰',
-    ].contains(timeZhi))
-      yiMaPalaceNum = 8;
+    if (['寅', '午', '戌'].contains(timeZhi)) yiMaPalaceNum = 2;
+    else if (['巳', '酉', '丑'].contains(timeZhi)) yiMaPalaceNum = 6;
+    else if (['亥', '卯', '未'].contains(timeZhi)) yiMaPalaceNum = 4;
+    else if (['申', '子', '辰'].contains(timeZhi)) yiMaPalaceNum = 8;
 
     String dayGan = dayGanZhi.isNotEmpty ? dayGanZhi[0] : '';
-
-    // 🌟 修正：九宮格內的羊刃只會因為時支而顯示
-    // 只計算時支羊刃宮位 (子->壬, 卯->甲, 午->丙, 酉->庚 所在地盤宮位)
     int timeZhiYangRenPalace = 0;
     String timeZhiYangRenGan = _getYangRenGanByTimeZhi(timeZhi);
     if (timeZhiYangRenGan.isNotEmpty) {
       int foundIndex = earth.indexOf(timeZhiYangRenGan);
-      if (foundIndex >= 0) {
-        timeZhiYangRenPalace = foundIndex + 1;
-      }
+      if (foundIndex >= 0) timeZhiYangRenPalace = foundIndex + 1;
     }
 
-    String xunShouZhi = xunShou.length > 1
-        ? xunShou[1]
-        : '子';
-    int ruMuTimeStemPalace = _getRuMuPalace(
-      timeStem,
-      solarLongitude,
-    );
-    int ruMuXunShouYiPalace =
-        _getRuMuPalace(
-          xunShouYi,
-          solarLongitude,
-        );
-
-    String zhiFuStarName =
-        stars[zhiFuPalace] ?? '';
+    String xunShouZhi = xunShou.length > 1 ? xunShou[1] : '子';
+    int ruMuTimeStemPalace = _getRuMuPalace(timeStem, solarLongitude);
+    int ruMuXunShouYiPalace = _getRuMuPalace(xunShouYi, solarLongitude);
+    String zhiFuStarName = stars[zhiFuPalace] ?? '';
 
     for (int palaceNum in _uiOrder) {
       int idx = palaceNum - 1;
-      List<String> liuQin =
-          liuQinMap[palaceNum] ??
-          ['妻財', '父母', '子孫', '兄弟'];
-      bool isXunShouPalace =
-          (idx == xunShouPalaceIndex);
-      String wangShuai =
-          wangShuaiMap[palaceNum] ?? '';
-      bool isZhiShiPalace =
-          (palaceNum == zhiShiPalace);
-      bool isTianLinPalace =
-          (heavenStems[palaceNum] ==
-          timeStem);
-      bool isYiKongPalace =
-          (palaceNum == yiKongPalaceNum);
-      bool isYiMaPalace =
-          (yiMaPalaceNum != 0 &&
-          palaceNum == yiMaPalaceNum);
-      // 🌟 只要符合日干羊刃 或 時支羊刃，就標記為羊刃宮
-      //  修正：九宮格羊刃只由時支決定
+      List<String> liuQin = liuQinMap[palaceNum] ?? ['妻財', '父母', '子孫', '兄弟'];
+      bool isXunShouPalace = (idx == xunShouPalaceIndex);
+      String wangShuai = wangShuaiMap[palaceNum] ?? '';
+      bool isZhiShiPalace = (palaceNum == zhiShiPalace);
+      bool isTianLinPalace = (heavenStems[palaceNum] == timeStem);
+      bool isYiKongPalace = (palaceNum == yiKongPalaceNum);
+      bool isYiMaPalace = (yiMaPalaceNum != 0 && palaceNum == yiMaPalaceNum);
       bool isYangRenPalace = (timeZhiYangRenPalace != 0 && palaceNum == timeZhiYangRenPalace);
 
-      List<String> gongXingZhi =
-      _getGongXingZhi(palaceNum);
+      List<String> gongXingZhi = _getGongXingZhi(palaceNum);
       bool isSanXingPalace = false;
-      if (palaceNum == zhiFuPalace &&
-          gongXingZhi.contains(timeZhi))
-        isSanXingPalace = true;
-      if (isXunShouPalace &&
-          gongXingZhi.contains(xunShouZhi))
-        isSanXingPalace = true;
-      // 🌟 新增：值使宮與旬首同視，使用旬首地支判斷三刑
-      if (isZhiShiPalace &&
-          gongXingZhi.contains(xunShouZhi))
-        isSanXingPalace = true;
+      if (palaceNum == zhiFuPalace && gongXingZhi.contains(timeZhi)) isSanXingPalace = true;
+      if (isXunShouPalace && gongXingZhi.contains(xunShouZhi)) isSanXingPalace = true;
+      if (isZhiShiPalace && gongXingZhi.contains(xunShouZhi)) isSanXingPalace = true;
 
       bool isRuMuPalace = false;
-      if (palaceNum == zhiFuPalace &&
-          palaceNum == ruMuTimeStemPalace)
-        isRuMuPalace = true;
-      if (isXunShouPalace &&
-          palaceNum == ruMuXunShouYiPalace)
-        isRuMuPalace = true;
-      if (isZhiShiPalace &&
-          palaceNum == ruMuXunShouYiPalace)
-        isRuMuPalace = true;
+      if (palaceNum == zhiFuPalace && palaceNum == ruMuTimeStemPalace) isRuMuPalace = true;
+      if (isXunShouPalace && palaceNum == ruMuXunShouYiPalace) isRuMuPalace = true;
+      if (isZhiShiPalace && palaceNum == ruMuXunShouYiPalace) isRuMuPalace = true;
 
-      // 🌟 計算 L1 (liuQin1): 九神六親
-      String r1Value = liuQin.length > 0
-          ? liuQin[0]
-          : '';
-      String godName =
-          gods[palaceNum] ?? '';
-      r1Value =
-          DivinationService.getGodLiuQin(
-            godName,
-            dayGan,
-          );
+      // 🌟 優化命名：計算 L1 (liuQin1): 九神六親
+      String nineGodLiuQin = '';
+      String godName = gods[palaceNum] ?? '';
+      nineGodLiuQin = DivinationService.getGodLiuQin(godName, dayGan);
 
-      // 🌟 核心修改：計算 R5 (liuQin4)
-      String r5Value = liuQin.length > 3
-          ? liuQin[3]
-          : '';
-      String starName =
-          stars[palaceNum] ?? '';
-
+      // 🌟 優化命名：計算 R5 (liuQin4) - 星六親
+      String starLiuQin = '';
+      String starName = stars[palaceNum] ?? '';
       if (palaceNum == zhiFuPalace) {
-        r5Value =
-            DivinationService.getStarLiuQin(
-              starName,
-              dayGan,
-            );
+        starLiuQin = DivinationService.getStarLiuQin(starName, dayGan);
       } else {
-        r5Value =
-            DivinationService.getOtherPalaceStarLiuQin(
-              zhiFuStarName,
-              starName,
-            );
+        starLiuQin = DivinationService.getOtherPalaceStarLiuQin(zhiFuStarName, starName);
       }
 
-      // 🌟 计算 B3 (liuQinBottom)
-      String b3Value;
+      // 🌟 優化命名：计算 B3 (liuQinBottom) - 宫六亲
+      String palaceLiuQin;
       if (palaceNum == zhiFuPalace) {
-        // 情况 1: 值符宫 -> 查 "值符星 vs 值符宫"
-        b3Value =
-            DivinationService.getStarToPalaceLiuQin(
-              zhiFuStarName,
-              zhiFuPalace,
-            );
+        palaceLiuQin = DivinationService.getStarToPalaceLiuQin(zhiFuStarName, zhiFuPalace);
       } else {
-        // 情况 2: 其他宫 -> 查 "值符宫 vs 该宫" (宫对宫)
-        // 注意方向：通常是 "该宫(我)" 看 "值符宫(他)"
-        b3Value =
-            DivinationService.getPalaceToPalaceLiuQin(
-              zhiFuPalace,
-              palaceNum,
-            );
+        palaceLiuQin = DivinationService.getPalaceToPalaceLiuQin(zhiFuPalace, palaceNum);
       }
 
-      // 🌟 計算 R3 (liuQin3): 歸藏
-      String r3Value =
-          DivinationService.calculateGuiCang(
-            palaceNum: palaceNum,
-            door: doors[palaceNum] ?? '休',
-            wangShuai: wangShuai,
-          );
+      // 🌟 優化命名：計算 R3 (liuQin3): 歸藏
+      String guiCangValue = DivinationService.calculateGuiCang(
+        palaceNum: palaceNum,
+        door: doors[palaceNum] ?? '休',
+        wangShuai: wangShuai,
+      );
 
-      String dayZhi = dayGanZhi.length > 1
-          ? dayGanZhi[1]
-          : '子';
+      String dayZhi = dayGanZhi.length > 1 ? dayGanZhi[1] : '子';
 
-      //  新增：計算 L2, L3, R2 的光譜
-      String guangPuL2 =
-          DivinationService.getTianGanRiZhiGuangPu(
-            heavenStems[palaceNum] ?? '',
-            dayZhi,
-          );
-      String guangPuL3 =
-          DivinationService.getTianGanRiZhiGuangPu(
-            earth[idx],
-            dayZhi,
-          );
-      String guangPuR2 =
-          DivinationService.getTianGanRiZhiGuangPu(
-            yinGan[palaceNum] ?? '',
-            dayZhi,
-          );
+      // 🌟 優化命名：計算 L2, L3, R2 的光譜
+      String heavenStemSpectrum = DivinationService.getTianGanRiZhiGuangPu(heavenStems[palaceNum] ?? '', dayZhi);
+      String earthStemSpectrum = DivinationService.getTianGanRiZhiGuangPu(earth[idx], dayZhi);
+      String yinStemSpectrum = DivinationService.getTianGanRiZhiGuangPu(yinGan[palaceNum] ?? '', dayZhi);
+      String qiangRuoValue = DivinationService.getQiangRuo(starName, dayZhi);
 
-      String qiangRuoValue =
-          DivinationService.getQiangRuo(
-            starName,
-            dayZhi,
-          );
-      // 🌟 新增：計算 R4 (光譜/門日支)
-      String r4Value =
-          DivinationService.getMenRiZhiGuangPu(
-            doors[palaceNum] ?? '休',
-            dayZhi,
-          );
+      // 🌟 優化命名：計算 R4 (光譜/門日支)
+      String doorSpectrum = DivinationService.getMenRiZhiGuangPu(doors[palaceNum] ?? '休', dayZhi);
 
       cells.add(
         DunjiaCellModel(
-          palaceName: _getPalaceName(
-            palaceNum,
-          ),
+          palaceName: _getPalaceName(palaceNum),
           god: gods[palaceNum] ?? '',
           star: starName,
           door: doors[palaceNum] ?? '',
-          heavenStem:
-              heavenStems[palaceNum] ?? '',
+          heavenStem: heavenStems[palaceNum] ?? '',
           earthStem: earth[idx],
           yinStem: yinGan[palaceNum] ?? '',
           shiGan: timeGanZhi,
-          kongWang:
-              shenSha['kongWang'] ?? '',
+          kongWang: shenSha['kongWang'] ?? '',
           yiMa: shenSha['yiMa'] ?? '',
           yangRen: shenSha['yangRen'] ?? '',
           sanXing: shenSha['sanXing'] ?? '',
@@ -3367,23 +2084,16 @@ class DunjiaCalculator {
           zhiShi: doors[1] ?? '休',
           xunShou: xunShou,
           guiCang: _getGuiCang(palaceNum),
-          liuQin1: r1Value, // 🌟 使用九神六親查表結果
-          liuQin2:
-              DivinationService.getYinGanLiuQin(
-                yinGan[palaceNum] ?? '',
-                dayGan,
-              ), // 🌟 R1: 引干六親
-          liuQin3: r3Value, // 🌟 使用歸藏查表結果
-          liuQin4: r5Value,
-          liuQinBottom: b3Value,
-          guangPu: r4Value,
+          liuQin1: nineGodLiuQin, // 🌟 使用九神六親查表結果
+          liuQin2: DivinationService.getYinGanLiuQin(yinGan[palaceNum] ?? '', dayGan), // 🌟 R1: 引干六親
+          liuQin3: guiCangValue, // 🌟 使用歸藏查表結果
+          liuQin4: starLiuQin,
+          liuQinBottom: palaceLiuQin,
+          guangPu: doorSpectrum,
           qiangRuo: qiangRuoValue,
-          guangPuL2:
-              guangPuL2, //  新增：填入 L2 數據
-          guangPuL3:
-              guangPuL3, // 🌟 新增：填入 L3 數據
-          guangPuR2:
-              guangPuR2, // 🌟 新增：填入 R2 數據
+          guangPuL2: heavenStemSpectrum, //  新增：填入 L2 數據
+          guangPuL3: earthStemSpectrum, // 🌟 新增：填入 L3 數據
+          guangPuR2: yinStemSpectrum, // 🌟 新增：填入 R2 數據
           isXunShouPalace: isXunShouPalace,
           wangShuai: wangShuai,
           isZhiShiPalace: isZhiShiPalace,
@@ -3399,30 +2109,18 @@ class DunjiaCalculator {
     return cells;
   }
 
-  static String _getXunShouYi(
-    String timeGanZhi,
-  ) {
-    int currentIndex = _sixtyJiaZi.indexOf(
-      timeGanZhi,
-    );
+  static String _getXunShouYi(String timeGanZhi) {
+    int currentIndex = _sixtyJiaZi.indexOf(timeGanZhi);
     if (currentIndex == -1) return '戊';
-    int xunIndex =
-        (currentIndex ~/ 10) * 10;
+    int xunIndex = (currentIndex ~/ 10) * 10;
     return _getXunYiByXunIndex(xunIndex);
   }
 
-  static String _calculateXunShou(
-    String timeGanZhi,
-  ) {
+  static String _calculateXunShou(String timeGanZhi) {
     String gan = timeGanZhi[0];
-    String zhi = timeGanZhi.length > 1
-        ? timeGanZhi[1]
-        : '子';
-    int ganIndex = _allHeavenlyStems
-        .indexOf(gan);
-    int zhiIndex = _earthlyBranches.indexOf(
-      zhi,
-    );
+    String zhi = timeGanZhi.length > 1 ? timeGanZhi[1] : '子';
+    int ganIndex = _allHeavenlyStems.indexOf(gan);
+    int zhiIndex = _earthlyBranches.indexOf(zhi);
     if (ganIndex == -1) ganIndex = 0;
     if (zhiIndex == -1) zhiIndex = 0;
     int xunZhiIndex = zhiIndex - ganIndex;
@@ -3430,47 +2128,20 @@ class DunjiaCalculator {
     return '甲${_earthlyBranches[xunZhiIndex]}';
   }
 
-  static String _getGuiCang(
-    int palaceNumber,
-  ) {
-    const guiCang = {
-      1: '兌',
-      2: '震',
-      3: '',
-      4: '坎',
-      5: '中',
-      6: '離',
-      7: '乾',
-      8: '',
-      9: '坤',
-    };
+  static String _getGuiCang(int palaceNumber) {
+    const guiCang = {1: '兌', 2: '震', 3: '', 4: '坎', 5: '中', 6: '離', 7: '乾', 8: '', 9: '坤'};
     return guiCang[palaceNumber] ?? '';
   }
 
   static String _getPalaceName(int number) {
-    const names = {
-      1: '坎1',
-      2: '坤2',
-      3: '震3',
-      4: '巽4',
-      5: '中5',
-      6: '乾6',
-      7: '兌7',
-      8: '艮8',
-      9: '離9',
-    };
+    const names = {1: '坎1', 2: '坤2', 3: '震3', 4: '巽4', 5: '中5', 6: '乾6', 7: '兌7', 8: '艮8', 9: '離9'};
     return names[number] ?? '未知';
   }
 
-  static List<T> _rotateList<T>(
-    List<T> list,
-    int shift,
-  ) {
+  static List<T> _rotateList<T>(List<T> list, int shift) {
     List<T> rotated = List.from(list);
     for (int i = 0; i < shift; i++) {
-      if (rotated.isNotEmpty) {
-        rotated.add(rotated.removeAt(0));
-      }
+      if (rotated.isNotEmpty) rotated.add(rotated.removeAt(0));
     }
     return rotated;
   }
@@ -3737,6 +2408,183 @@ class LocationDataService {
     ];
   }
 }
+===== J:\Projects\hide_commander\lib\services\mc_calculator.dart =====
+// lib/services/mc_calculator.dart
+import 'dart:math' as math;
+
+/// 天頂 (Midheaven / MC) 精確計算
+///
+/// 計算流程：
+/// 1. 出生日期時間 (需為 UT 世界時) -> 儒略日 (JD)
+/// 2. JD -> 格林威治平恆星時 GMST (IAU 1982 公式)
+/// 3. 計算章動 Δψ, Δε -> 修正得真恆星時 GAST (Equation of Equinoxes)
+/// 4. GAST + 地理經度 -> 當地恆星時 RAMC (子午線赤經)
+/// 5. 計算真黃赤交角 ε (平均值 IAU2006 + 章動修正)
+/// 6. MC = atan2( sin(RAMC), cos(RAMC) × cos(ε) )
+class MCCalculator {
+  static const double _deg2rad = math.pi / 180.0;
+  static const double _rad2deg = 180.0 / math.pi;
+
+  /// 計算儒略日 (Julian Day)，輸入為 UT 世界時
+  static double julianDay(
+      int year,
+      int month,
+      int day,
+      int hour,
+      int minute,
+      double second,
+      ) {
+    double dayFraction = hour / 24.0 + minute / 1440.0 + second / 86400.0;
+    double y = year.toDouble();
+    double m = month.toDouble();
+    if (m <= 2) {
+      y -= 1;
+      m += 12;
+    }
+    double a = (y / 100).floorToDouble();
+    double b = 2 - a + (a / 4).floorToDouble(); // 格里曆修正
+    double jd = (365.25 * (y + 4716)).floorToDouble() +
+        (30.6001 * (m + 1)).floorToDouble() +
+        day +
+        dayFraction +
+        b -
+        1524.5;
+    return jd;
+  }
+
+  /// 由 JD 計算儒略世紀數 T (以 J2000.0 為基準: JD 2451545.0)
+  static double julianCenturies(double jd) => (jd - 2451545.0) / 36525.0;
+
+  /// 格林威治平恆星時 GMST (單位:度)，IAU 1982 公式
+  static double gmstDegrees(double jd) {
+    double t = julianCenturies(jd);
+    double gmst = 280.46061837 +
+        360.98564736629 * (jd - 2451545.0) +
+        0.000387933 * t * t -
+        (t * t * t) / 38710000.0;
+    return _normalizeDegrees(gmst);
+  }
+
+  /// 簡化章動計算，回傳 [Δψ (經度章動), Δε (交角章動)]，單位:度
+  static List<double> nutation(double t) {
+    double omega = _normalizeDegrees(125.04452 - 1934.136261 * t);
+    double lSun = _normalizeDegrees(280.4665 + 36000.7698 * t);
+    double lMoon = _normalizeDegrees(218.3165 + 481267.8813 * t);
+
+    double omegaR = omega * _deg2rad;
+    double lSunR = lSun * _deg2rad;
+    double lMoonR = lMoon * _deg2rad;
+
+    // Δψ (經度章動, 角秒)
+    double dPsi = -17.20 * math.sin(omegaR) -
+        1.32 * math.sin(2 * lSunR) -
+        0.23 * math.sin(2 * lMoonR) +
+        0.21 * math.sin(2 * omegaR);
+
+    // Δε (交角章動, 角秒)
+    double dEps = 9.20 * math.cos(omegaR) +
+        0.57 * math.cos(2 * lSunR) +
+        0.10 * math.cos(2 * lMoonR) -
+        0.09 * math.cos(2 * omegaR);
+
+    return [dPsi / 3600.0, dEps / 3600.0]; // 轉換成度
+  }
+
+  /// 真黃赤交角 (平均值 IAU2006 + 章動修正)，單位:度
+  static double obliquity(double t, {bool applyNutation = true}) {
+    double seconds = 21.448 - 46.8150 * t - 0.00059 * t * t + 0.001813 * t * t * t;
+    double meanObliquity = 23.0 + 26.0 / 60.0 + seconds / 3600.0;
+
+    if (!applyNutation) return meanObliquity;
+
+    List<double> nut = nutation(t);
+    return meanObliquity + nut[1];
+  }
+
+  /// 計算 RAMC (當地子午線赤經，含真恆星時修正)，單位:度
+  static double ramc(double jd, double geoLongitude) {
+    double t = julianCenturies(jd);
+    double gmst = gmstDegrees(jd);
+    List<double> nut = nutation(t);
+    double eps = obliquity(t);
+
+    // 分點方程 (Equation of Equinoxes)：把平恆星時修正為真恆星時
+    double equationOfEquinoxes = nut[0] * math.cos(eps * _deg2rad);
+    double gast = gmst + equationOfEquinoxes;
+    double localSiderealDeg = gast + geoLongitude;
+
+    return _normalizeDegrees(localSiderealDeg);
+  }
+
+  /// 核心公式：由 RAMC 與黃赤交角計算天頂 MC 黃道經度 (0~360度)
+  static double calculateMC(double ramcDeg, double obliquityDeg) {
+    double ramcRad = ramcDeg * _deg2rad;
+    double epsRad = obliquityDeg * _deg2rad;
+
+    double y = math.sin(ramcRad);
+    double x = math.cos(ramcRad) * math.cos(epsRad);
+    double mcRad = math.atan2(y, x);
+
+    return _normalizeDegrees(mcRad * _rad2deg);
+  }
+
+  /// 主函式：輸入出生日期時間 (UT) 與地理經度，輸出天頂 MC 黃道經度
+  static double computeMC({
+    required int year,
+    required int month,
+    required int day,
+    required int hour,
+    required int minute,
+    double second = 0,
+    required double geoLongitude, // 東經正, 西經負
+  }) {
+    double jd = julianDay(year, month, day, hour, minute, second);
+    double t = julianCenturies(jd);
+    double ramcDeg = ramc(jd, geoLongitude);
+    double eps = obliquity(t);
+
+    return calculateMC(ramcDeg, eps);
+  }
+
+  /// 把黃道經度 (0~360) 轉成「星座 + 度分秒」方便顯示
+  static String toZodiacString(double eclipticLongitude) {
+    const signs = [
+      '牡羊座', '金牛座', '雙子座', '巨蟹座', '獅子座', '處女座',
+      '天秤座', '天蠍座', '射手座', '摩羯座', '水瓶座', '雙魚座'
+    ];
+
+    int signIndex = (eclipticLongitude / 30).floor() % 12;
+    double degInSign = eclipticLongitude % 30;
+    int deg = degInSign.floor();
+    double minFloat = (degInSign - deg) * 60;
+    int min = minFloat.floor();
+    int sec = ((minFloat - min) * 60).round();
+
+    return '${signs[signIndex]} $deg°$min\'$sec"';
+  }
+
+  static double _normalizeDegrees(double deg) {
+    double d = deg % 360.0;
+    if (d < 0) d += 360.0;
+    return d;
+  }
+
+  /// 🌟 便捷方法：從 DateTime (UT) 計算天頂
+  static double computeMCFromDateTime({
+    required DateTime utcDateTime,
+    required double longitude,
+  }) {
+    return computeMC(
+      year: utcDateTime.year,
+      month: utcDateTime.month,
+      day: utcDateTime.day,
+      hour: utcDateTime.hour,
+      minute: utcDateTime.minute,
+      second: utcDateTime.second + utcDateTime.millisecond / 1000.0,
+      geoLongitude: longitude,
+    );
+  }
+} // <--- 🌟 請確保這個大括號有被複製到！它用來關閉 class MCCalculator
 ===== J:\Projects\hide_commander\lib\services\shen_sha_service.dart =====
 // lib/services/shen_sha_service.dart
 
@@ -4480,30 +3328,73 @@ class StorageService {
     );
   }
 }
-===== J:\Projects\hide_commander\lib\widgets\dunjia_board_widget.dart =====
-// lib/widgets/dunjia_board_widget.dart
-
-// ═══════════════════════════════════════════════════════════════
-// 暫時停用：等待單一宮位 (DunjiaSingleCell) 測試滿意後，
-// 再將此檔案重構為 3x3 的九宮格佈局。
-// ═══════════════════════════════════════════════════════════════
-
+===== J:\Projects\hide_commander\lib\theme\app_theme.dart =====
+// lib/theme/app_theme.dart
 import 'package:flutter/material.dart';
 
-class DunjiaBoardWidget
-    extends StatelessWidget {
-  const DunjiaBoardWidget({Key? key})
-    : super(key: key);
+/// 應用程式統一主題與樣式
+class AppTheme {
+  AppTheme._(); // 私有構造函數，防止實例化
 
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Text(
-        '九宮格開發中...',
-        style: TextStyle(
-          color: Colors.grey,
-        ),
-      ),
+  // ========================================
+  // 顏色定義
+  // ========================================
+  static const Color cBlue = Color(0xFF2196F3);
+  static const Color cRed = Color(0xFFF44336);
+  static const Color cPurple = Color(0xFF512DA8);
+  static const Color cOrange = Color(0xFFFF9800);
+  static const Color cBlack = Colors.black87;
+
+  static const Color borderGrey = Colors.grey;
+  static const Color borderBlack = Colors.black;
+
+  // ========================================
+  // 邊框定義
+  // ========================================
+  static const BorderSide borderThin = BorderSide(color: borderGrey, width: 1);
+  // 注意：Border.all 無法直接放入 BorderSide 物件，故保留顏色與寬度供外部使用
+
+  // ========================================
+  // 字體與文本樣式
+  // ========================================
+  static const String fontFamily = 'NotoSansTC';
+
+  /// 通用粗體字樣式
+  static TextStyle textStyleBold({
+    required Color color,
+    double fontSize = 14,
+  }) {
+    return TextStyle(
+      fontFamily: fontFamily,
+      color: color,
+      fontWeight: FontWeight.bold,
+      fontSize: fontSize,
+    );
+  }
+
+  /// 特粗字樣式 (用於神、干、星、門)
+  static TextStyle textStyleHeavy({
+    required Color color,
+    double fontSize = 14,
+  }) {
+    return TextStyle(
+      fontFamily: fontFamily,
+      color: color,
+      fontWeight: FontWeight.w700,
+      fontSize: fontSize,
+    );
+  }
+
+  /// 垂直排列的微小字樣式 (用於 L2, L3 等)
+  static TextStyle textStyleVertical({
+    required Color color,
+  }) {
+    return TextStyle(
+      fontFamily: fontFamily,
+      color: color,
+      fontWeight: FontWeight.bold,
+      fontSize: 4,
+      height: 1.2,
     );
   }
 }
@@ -4597,13 +3488,10 @@ class DunjiaElementBox
 ===== J:\Projects\hide_commander\lib\widgets\dunjia_single_cell.dart =====
 // lib/widgets/dunjia_single_cell.dart
 import 'package:flutter/material.dart';
-
 import '../models/dunjia_result_model.dart';
 
-class DunjiaSingleCell
-    extends StatelessWidget {
+class DunjiaSingleCell extends StatelessWidget {
   final DunjiaCellModel cell;
-
   const DunjiaSingleCell({
     Key? key,
     required this.cell,
@@ -4630,606 +3518,607 @@ class DunjiaSingleCell
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      constraints: const BoxConstraints(
-        minHeight: 100,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(
-          color: Colors.black,
-          width: 2,
+    // 🌟 性能優化：使用 RepaintBoundary 將每個宮位隔離為獨立繪製層，提升拖動/縮放時的幀率
+    return RepaintBoundary(
+      child: Container(
+        width: double.infinity,
+        constraints: const BoxConstraints(
+          minHeight: 100,
         ),
-      ),
-      child: Column(
-        children: [
-          // 上半部：六行內容
-          Expanded(
-            flex: 6,
-            child: Row(
-              children: [
-                // Col 1: 左側標籤列（天鱗、空亡、驛馬、羊刃、三刑、入墓）
-                Expanded(
-                  flex: 2,
-                  child: Column(
-                    children: List.generate(6, (
-                      index,
-                    ) {
-                      Color textColor =
-                          _cRed;
-                      if (index == 0)
-                        textColor =
-                            _cBlue; // 天鱗用藍色
-                      else if (index == 1)
-                        textColor =
-                            _cRed; // 空亡用紅色
-                      else if (index == 2)
-                        textColor =
-                            _cRed; // 驛馬用紅色
-                      else if (index == 3)
-                        textColor =
-                            _cRed; // 羊刃用紅色
-                      else if (index == 4)
-                        textColor =
-                            _cRed; // 三刑用紅色
-                      else if (index == 5)
-                        textColor =
-                            _cRed; // 入墓用紅色
-
-                      return Expanded(
-                        child: Container(
-                          decoration:
-                              const BoxDecoration(
-                                border: Border(
-                                  right:
-                                      _border,
-                                  bottom:
-                                      _border,
-                                ),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(
+            color: Colors.black,
+            width: 2,
+          ),
+        ),
+        child: Column(
+          children: [
+            // 上半部：六行內容
+            Expanded(
+              flex: 6,
+              child: Row(
+                children: [
+                  // Col 1: 左側標籤列（天鱗、空亡、驛馬、羊刃、三刑、入墓）
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      children: List.generate(6, (
+                          index,
+                          ) {
+                        Color textColor =
+                            _cRed;
+                        if (index == 0)
+                          textColor =
+                              _cBlue; // 天鱗用藍色
+                        else if (index == 1)
+                          textColor =
+                              _cRed; // 空亡用紅色
+                        else if (index == 2)
+                          textColor =
+                              _cRed; // 馬用紅色
+                        else if (index == 3)
+                          textColor =
+                              _cRed; // 羊刃用紅色
+                        else if (index == 4)
+                          textColor =
+                              _cRed; // 三刑用紅色
+                        else if (index == 5)
+                          textColor =
+                              _cRed; // 入墓用紅色
+                        return Expanded(
+                          child: Container(
+                            decoration:
+                            const BoxDecoration(
+                              border: Border(
+                                right:
+                                _border,
+                                bottom:
+                                _border,
                               ),
-                          child: FittedBox(
-                            fit: BoxFit
-                                .contain,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.all(
-                                    2.0,
-                                  ),
-                              child: Text(
-                                _getLeftLabel(
-                                  index,
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit
+                                  .contain,
+                              child: Padding(
+                                padding:
+                                const EdgeInsets.all(
+                                  2.0,
                                 ),
-                                style: TextStyle(
-                                  fontFamily:
-                                      'NotoSansTC',
-                                  color:
-                                      textColor,
-                                  fontWeight:
-                                      FontWeight
-                                          .bold,
+                                child: Text(
+                                  _getLeftLabel(
+                                    index,
+                                  ),
+                                  style: TextStyle(
+                                    fontFamily:
+                                    'NotoSansTC',
+                                    color:
+                                    textColor,
+                                    fontWeight:
+                                    FontWeight
+                                        .bold,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    }),
+                        );
+                      }),
+                    ),
                   ),
-                ),
-                // Col 2: 六親 + 光譜 (拉寬至 flex: 2，並改為真正直寫)
-                // Col 2: 六親 + 光譜 (修改為固定字體大小與緊湊間距)
-                Expanded(
-                  flex: 2,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child: Container(
-                          decoration:
-                              const BoxDecoration(
-                                border: Border(
-                                  right:
-                                      _border,
-                                  bottom:
-                                      _border,
-                                ),
+                  // Col 2: 六親 + 光譜 (拉寬至 flex: 2，並改為真正直寫)
+                  // Col 2: 六親 + 光譜 (修改為固定字體大小與緊湊間距)
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: Container(
+                            decoration:
+                            const BoxDecoration(
+                              border: Border(
+                                right:
+                                _border,
+                                bottom:
+                                _border,
                               ),
+                            ),
+                            child:
+                            _buildVerticalAutoText(
+                              cell.liuQin1,
+                              _cBlue,
+                            ),
+                          ),
+                        ),
+                        // L2: 天盤干光譜
+                        Expanded(
+                          flex: 2,
+                          child: Container(
+                            decoration:
+                            const BoxDecoration(
+                              border: Border(
+                                right:
+                                _border,
+                                bottom:
+                                _border,
+                              ),
+                            ),
+                            child: _buildVerticalAutoText(
+                              cell.guangPuL2,
+                              _cBlack,
+                            ),
+                          ),
+                        ),
+                        // L3: 地盤干光譜
+                        Expanded(
+                          flex: 2,
+                          child: Container(
+                            decoration:
+                            const BoxDecoration(
+                              border: Border(
+                                right:
+                                _border,
+                                bottom:
+                                _border,
+                              ),
+                            ),
+                            child: _buildVerticalAutoText(
+                              cell.guangPuL3,
+                              _cBlack,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Col 3: 神 + 天盤干 + 地盤干
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          flex: 2,
                           child:
-                              _buildVerticalAutoText(
-                                cell.liuQin1,
-                                _cBlue,
-                              ),
-                        ),
-                      ),
-                      // L2: 天盤干光譜
-                      Expanded(
-                        flex: 2,
-                        child: Container(
-                          decoration:
-                              const BoxDecoration(
-                                border: Border(
-                                  right:
-                                      _border,
-                                  bottom:
-                                      _border,
-                                ),
-                              ),
-                          child: _buildVerticalAutoText(
-                            cell.guangPuL2,
-                            _cBlack,
+                          _buildBigAutoBox(
+                            text:
+                            cell.god,
+                            color:
+                            _cPurple,
                           ),
                         ),
-                      ),
-                      // L3: 地盤干光譜
-                      Expanded(
-                        flex: 2,
-                        child: Container(
-                          decoration:
-                              const BoxDecoration(
-                                border: Border(
-                                  right:
-                                      _border,
-                                  bottom:
-                                      _border,
-                                ),
-                              ),
-                          child: _buildVerticalAutoText(
-                            cell.guangPuL3,
-                            _cBlack,
+                        Expanded(
+                          flex: 2,
+                          child:
+                          _buildBigAutoBox(
+                            text: cell
+                                .heavenStem,
+                            color:
+                            _cOrange,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                // Col 3: 神 + 天盤干 + 地盤干
-                Expanded(
-                  flex: 2,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child:
-                            _buildBigAutoBox(
-                              text:
-                                  cell.god,
-                              color:
-                                  _cPurple,
-                            ),
-                      ),
-                      Expanded(
-                        flex: 2,
-                        child:
-                            _buildBigAutoBox(
-                              text: cell
-                                  .heavenStem,
-                              color:
-                                  _cOrange,
-                            ),
-                      ),
-                      Expanded(
-                        flex: 2,
-                        child:
-                            _buildBigAutoBox(
-                              text: cell
-                                  .earthStem,
-                              color:
-                                  _cOrange,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-                // Col 4: 引干 + 門 + 星
-                Expanded(
-                  flex: 2,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child:
-                            _buildBigAutoBox(
-                              text: cell
-                                  .yinStem,
-                              color:
-                                  _cOrange,
-                            ),
-                      ),
-                      Expanded(
-                        flex: 2,
-                        child:
-                            _buildBigAutoBox(
-                              text:
-                                  cell.door,
-                              color: _cBlue,
-                            ),
-                      ),
-                      Expanded(
-                        flex: 2,
-                        child:
-                            _buildBigAutoBox(
-                              text:
-                                  cell.star,
-                              color: _cBlue,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-                // Col 5: 右側標籤列 (R1, R2, R3, R4, R5, R6)
-                Expanded(
-                  flex: 2,
-                  child: Column(
-                    children: [
-                      // R1: 引干六親 (綁定 liuQin2)
-                      Expanded(
-                        child: Container(
-                          decoration:
-                              const BoxDecoration(
-                                border: Border(
-                                  bottom:
-                                      _border,
-                                ),
-                              ),
-                          child: FittedBox(
-                            fit: BoxFit
-                                .contain,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.all(
-                                    2.0,
-                                  ),
-                              child: Text(
-                                cell.liuQin2, //  這裡綁定 liuQin2
-                                style: TextStyle(
-                                  fontFamily:
-                                      'NotoSansTC',
-                                  color:
-                                      _cBlue,
-                                  fontWeight:
-                                      FontWeight
-                                          .bold,
-                                ),
-                              ),
-                            ),
+                        Expanded(
+                          flex: 2,
+                          child:
+                          _buildBigAutoBox(
+                            text: cell
+                                .earthStem,
+                            color:
+                            _cOrange,
                           ),
                         ),
-                      ),
-                      // R2: 引干光譜
-                      Expanded(
-                        child: Container(
-                          decoration:
-                              const BoxDecoration(
-                                border: Border(
-                                  bottom:
-                                      _border,
-                                ),
-                              ),
-                          child: FittedBox(
-                            fit: BoxFit
-                                .contain,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.all(
-                                    2.0,
-                                  ),
-                              child: Text(
-                                cell.guangPuR2, // 🌟 改為動態數據
-                                style: TextStyle(
-                                  fontFamily:
-                                      'NotoSansTC',
-                                  color:
-                                      _cBlack,
-                                  fontWeight:
-                                      FontWeight
-                                          .bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      // R3: 歸藏 (綁定 liuQin3)
-                      Expanded(
-                        child: Container(
-                          decoration:
-                              const BoxDecoration(
-                                border: Border(
-                                  bottom:
-                                      _border,
-                                ),
-                              ),
-                          child: FittedBox(
-                            fit: BoxFit
-                                .contain,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.all(
-                                    2.0,
-                                  ),
-                              child: Text(
-                                cell.liuQin3,
-                                style: TextStyle(
-                                  fontFamily:
-                                      'NotoSansTC',
-                                  color:
-                                      _cBlue,
-                                  fontWeight:
-                                      FontWeight
-                                          .bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      // R4: 光譜 (門+日支查表)
-                      Expanded(
-                        child: Container(
-                          decoration:
-                              const BoxDecoration(
-                                border: Border(
-                                  bottom:
-                                      _border,
-                                ),
-                              ),
-                          child: FittedBox(
-                            fit: BoxFit
-                                .contain,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.all(
-                                    2.0,
-                                  ),
-                              child: Text(
-                                cell.guangPu, //  改為動態數據
-                                style: TextStyle(
-                                  fontFamily:
-                                      'NotoSansTC',
-                                  color:
-                                      _cBlack, // 建議改為藍色，與其他六親/歸藏一致
-                                  fontWeight:
-                                      FontWeight
-                                          .bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      // R5: 星/宮六親 (綁定 liuQin4)
-                      Expanded(
-                        child: Container(
-                          decoration:
-                              const BoxDecoration(
-                                border: Border(
-                                  bottom:
-                                      _border,
-                                ),
-                              ),
-                          child: FittedBox(
-                            fit: BoxFit
-                                .contain,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.all(
-                                    2.0,
-                                  ),
-                              child: Text(
-                                cell.liuQin4,
-                                style: TextStyle(
-                                  fontFamily:
-                                      'NotoSansTC',
-                                  color:
-                                      _cBlue,
-                                  fontWeight:
-                                      FontWeight
-                                          .bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      // R6: 強弱
-                      Expanded(
-                        child: Container(
-                          decoration: const BoxDecoration(
-                            border: Border(
-                              bottom:
-                                  _border,
-                            ), // ✅ 補全下邊框，與上方 R1~R5 保持一致
-                          ),
-                          child: FittedBox(
-                            fit: BoxFit
-                                .contain,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.all(
-                                    2.0,
-                                  ),
-                              child: Text(
-                                cell.qiangRuo,
-                                style: TextStyle(
-                                  fontFamily:
-                                      'NotoSansTC',
-                                  color:
-                                      _cBlack,
-                                  fontWeight:
-                                      FontWeight
-                                          .bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // 下半部：宮名 + 值使 + 六親 + 旬首
-          Expanded(
-            flex: 1,
-            child: Row(
-              children: [
-                // 宮名 + 旺衰
-                // 宮名 + 旺衰 (中宮特殊處理，只顯示 "中5")
-                Expanded(
-                  flex: 3,
-                  child: Container(
-                    decoration:
-                        const BoxDecoration(
-                          border: Border(
-                            right: _border,
-                          ),
-                        ),
-                    child: FittedBox(
-                      fit: BoxFit.contain,
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.all(
-                              4.0,
-                            ),
-                        child: Text(
-                          // 🌟 修改：如果是中宮，只顯示 "中5"；否則顯示 "宮名+旺衰"
-                          cell.palaceName ==
-                                  '中5'
-                              ? '中5'
-                              : '${cell.palaceName}${cell.wangShuai ?? ''}',
-                          style: TextStyle(
-                            fontFamily:
-                                'NotoSansTC',
-                            fontSize: 14,
-                            fontWeight:
-                                FontWeight
-                                    .bold,
-                            color: _getWangShuaiColor(
-                              cell.wangShuai,
-                            ),
-                          ),
-                        ),
-                      ),
+                      ],
                     ),
                   ),
-                ),
-                // 值使
-                Expanded(
-                  flex: 2,
-                  child: Container(
-                    decoration:
-                        const BoxDecoration(
-                          border: Border(
-                            right: _border,
+                  // Col 4: 引干 + 門 + 星
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child:
+                          _buildBigAutoBox(
+                            text: cell
+                                .yinStem,
+                            color:
+                            _cOrange,
                           ),
                         ),
-                    child: FittedBox(
-                      fit: BoxFit.contain,
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.all(
-                              4.0,
-                            ),
-                        child: Text(
-                          (cell.isZhiShiPalace ??
-                                  false)
-                              ? '值使'
-                              : ' ',
-                          style: TextStyle(
-                            fontFamily:
-                                'NotoSansTC',
-                            color: _cPurple,
-                            fontWeight:
-                                FontWeight
-                                    .bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                // 六親（標籤）
-                // 六親（標籤）-> 改為顯示執符宮查表結果
-                Expanded(
-                  flex: 2,
-                  child: Container(
-                    decoration:
-                        const BoxDecoration(
-                          border: Border(
-                            right: _border,
-                          ),
-                        ),
-                    child: FittedBox(
-                      fit: BoxFit.contain,
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.all(
-                              4.0,
-                            ),
-                        child: Text(
-                          cell
-                                  .liuQinBottom
-                                  .isNotEmpty
-                              ? cell.liuQinBottom
-                              : '六親', //  改為動態顯示，若無資料則顯示「六親」
-                          style: TextStyle(
-                            fontFamily:
-                                'NotoSansTC',
+                        Expanded(
+                          flex: 2,
+                          child:
+                          _buildBigAutoBox(
+                            text:
+                            cell.door,
                             color: _cBlue,
-                            fontWeight:
-                                FontWeight
-                                    .bold,
                           ),
                         ),
-                      ),
+                        Expanded(
+                          flex: 2,
+                          child:
+                          _buildBigAutoBox(
+                            text:
+                            cell.star,
+                            color: _cBlue,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-                // 旬首
-                Expanded(
-                  flex: 2,
-                  child: Container(
-                    decoration:
-                        const BoxDecoration(),
-                    child: FittedBox(
-                      fit: BoxFit.contain,
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.all(
-                              4.0,
+                  // Col 5: 右側標籤列 (R1, R2, R3, R4, R5, R6)
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      children: [
+                        // R1: 引干六親 (綁定 liuQin2)
+                        Expanded(
+                          child: Container(
+                            decoration:
+                            const BoxDecoration(
+                              border: Border(
+                                bottom:
+                                _border,
+                              ),
                             ),
-                        child: Text(
-                          cell.isXunShouPalace
-                              ? '旬首'
-                              : ' ',
-                          style: TextStyle(
-                            fontFamily:
-                                'NotoSansTC',
-                            color: _cPurple,
-                            fontWeight:
-                                FontWeight
-                                    .bold,
+                            child: FittedBox(
+                              fit: BoxFit
+                                  .contain,
+                              child: Padding(
+                                padding:
+                                const EdgeInsets.all(
+                                  2.0,
+                                ),
+                                child: Text(
+                                  cell.liuQin2, //  這裡綁定 liuQin2
+                                  style: TextStyle(
+                                    fontFamily:
+                                    'NotoSansTC',
+                                    color:
+                                    _cBlue,
+                                    fontWeight:
+                                    FontWeight
+                                        .bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        // R2: 引干光譜
+                        Expanded(
+                          child: Container(
+                            decoration:
+                            const BoxDecoration(
+                              border: Border(
+                                bottom:
+                                _border,
+                              ),
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit
+                                  .contain,
+                              child: Padding(
+                                padding:
+                                const EdgeInsets.all(
+                                  2.0,
+                                ),
+                                child: Text(
+                                  cell.guangPuR2, // 🌟 改為動態數據
+                                  style: TextStyle(
+                                    fontFamily:
+                                    'NotoSansTC',
+                                    color:
+                                    _cBlack,
+                                    fontWeight:
+                                    FontWeight
+                                        .bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        // R3: 歸藏 (綁定 liuQin3)
+                        Expanded(
+                          child: Container(
+                            decoration:
+                            const BoxDecoration(
+                              border: Border(
+                                bottom:
+                                _border,
+                              ),
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit
+                                  .contain,
+                              child: Padding(
+                                padding:
+                                const EdgeInsets.all(
+                                  2.0,
+                                ),
+                                child: Text(
+                                  cell.liuQin3,
+                                  style: TextStyle(
+                                    fontFamily:
+                                    'NotoSansTC',
+                                    color:
+                                    _cBlue,
+                                    fontWeight:
+                                    FontWeight
+                                        .bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        // R4: 光譜 (門+日支查表)
+                        Expanded(
+                          child: Container(
+                            decoration:
+                            const BoxDecoration(
+                              border: Border(
+                                bottom:
+                                _border,
+                              ),
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit
+                                  .contain,
+                              child: Padding(
+                                padding:
+                                const EdgeInsets.all(
+                                  2.0,
+                                ),
+                                child: Text(
+                                  cell.guangPu, //  改為動態數據
+                                  style: TextStyle(
+                                    fontFamily:
+                                    'NotoSansTC',
+                                    color:
+                                    _cBlack, // 建議改為藍色，與其他六親/歸藏一致
+                                    fontWeight:
+                                    FontWeight
+                                        .bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        // R5: 星/宮六親 (綁定 liuQin4)
+                        Expanded(
+                          child: Container(
+                            decoration:
+                            const BoxDecoration(
+                              border: Border(
+                                bottom:
+                                _border,
+                              ),
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit
+                                  .contain,
+                              child: Padding(
+                                padding:
+                                const EdgeInsets.all(
+                                  2.0,
+                                ),
+                                child: Text(
+                                  cell.liuQin4,
+                                  style: TextStyle(
+                                    fontFamily:
+                                    'NotoSansTC',
+                                    color:
+                                    _cBlue,
+                                    fontWeight:
+                                    FontWeight
+                                        .bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        // R6: 強弱
+                        Expanded(
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              border: Border(
+                                bottom:
+                                _border,
+                              ), // ✅ 補全下邊框，與上方 R1~R5 保持一致
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit
+                                  .contain,
+                              child: Padding(
+                                padding:
+                                const EdgeInsets.all(
+                                  2.0,
+                                ),
+                                child: Text(
+                                  cell.qiangRuo,
+                                  style: TextStyle(
+                                    fontFamily:
+                                    'NotoSansTC',
+                                    color:
+                                    _cBlack,
+                                    fontWeight:
+                                    FontWeight
+                                        .bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // 下半部：宮名 + 值使 + 六親 + 旬首
+            Expanded(
+              flex: 1,
+              child: Row(
+                children: [
+                  // 宮名 + 旺衰
+                  // 宮名 + 旺衰 (中宮特殊處理，只顯示 "中5")
+                  Expanded(
+                    flex: 3,
+                    child: Container(
+                      decoration:
+                      const BoxDecoration(
+                        border: Border(
+                          right: _border,
+                        ),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.contain,
+                        child: Padding(
+                          padding:
+                          const EdgeInsets.all(
+                            4.0,
+                          ),
+                          child: Text(
+                            // 🌟 修改：如果是中宮，只顯示 "中5"；否則顯示 "宮名+旺衰"
+                            cell.palaceName ==
+                                '中5'
+                                ? '中5'
+                                : '${cell.palaceName}${cell.wangShuai ?? ''}',
+                            style: TextStyle(
+                              fontFamily:
+                              'NotoSansTC',
+                              fontSize: 14,
+                              fontWeight:
+                              FontWeight
+                                  .bold,
+                              color: _getWangShuaiColor(
+                                cell.wangShuai,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                  // 值使
+                  Expanded(
+                    flex: 2,
+                    child: Container(
+                      decoration:
+                      const BoxDecoration(
+                        border: Border(
+                          right: _border,
+                        ),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.contain,
+                        child: Padding(
+                          padding:
+                          const EdgeInsets.all(
+                            4.0,
+                          ),
+                          child: Text(
+                            (cell.isZhiShiPalace ??
+                                false)
+                                ? '值使'
+                                : ' ',
+                            style: TextStyle(
+                              fontFamily:
+                              'NotoSansTC',
+                              color: _cPurple,
+                              fontWeight:
+                              FontWeight
+                                  .bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // 六親（標籤）
+                  // 六親（標籤）-> 改為顯示執符宮查表結果
+                  Expanded(
+                    flex: 2,
+                    child: Container(
+                      decoration:
+                      const BoxDecoration(
+                        border: Border(
+                          right: _border,
+                        ),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.contain,
+                        child: Padding(
+                          padding:
+                          const EdgeInsets.all(
+                            4.0,
+                          ),
+                          child: Text(
+                            cell
+                                .liuQinBottom
+                                .isNotEmpty
+                                ? cell.liuQinBottom
+                                : '六親', //  改為動態顯示，若無資料則顯示「六親」
+                            style: TextStyle(
+                              fontFamily:
+                              'NotoSansTC',
+                              color: _cBlue,
+                              fontWeight:
+                              FontWeight
+                                  .bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // 旬首
+                  Expanded(
+                    flex: 2,
+                    child: Container(
+                      decoration:
+                      const BoxDecoration(),
+                      child: FittedBox(
+                        fit: BoxFit.contain,
+                        child: Padding(
+                          padding:
+                          const EdgeInsets.all(
+                            4.0,
+                          ),
+                          child: Text(
+                            cell.isXunShouPalace
+                                ? '旬首'
+                                : ' ',
+                            style: TextStyle(
+                              fontFamily:
+                              'NotoSansTC',
+                              color: _cPurple,
+                              fontWeight:
+                              FontWeight
+                                  .bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
   Color _getWangShuaiColor(
-    String? wangShuai,
-  ) {
+      String? wangShuai,
+      ) {
     if (wangShuai == null)
       return Colors.black;
     switch (wangShuai) {
@@ -5321,9 +4210,9 @@ class DunjiaSingleCell
   // 🌟 真正的直寫邏輯：將文字拆分為單個字符，垂直排列，並固定字體大小
   // 🌟 修改後的直寫邏輯：固定字體大小為 12，並使用 height: 1.0 讓間距緊湊
   Widget _buildVerticalAutoText(
-    String text,
-    Color color,
-  ) {
+      String text,
+      Color color,
+      ) {
     return FittedBox(
       fit: BoxFit.contain,
       child: Padding(
@@ -5338,7 +4227,7 @@ class DunjiaSingleCell
             fontWeight: FontWeight.bold,
             fontSize: 4, // 固定字體大小，與右側橫格一致
             height:
-                1.2, // 關鍵：行高設為 1.0，讓間距緊湊，像是同一行的字
+            1.2, // 關鍵：行高設為 1.0，讓間距緊湊，像是同一行的字
           ),
           textAlign: TextAlign.center,
         ),

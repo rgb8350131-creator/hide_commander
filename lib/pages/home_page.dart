@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/dunjia_provider.dart';
 import '../widgets/dunjia_single_cell.dart';
 import '../widgets/location_selector.dart';
+import '../services/astro_calculator_service.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -13,12 +14,13 @@ class HomePage extends StatelessWidget {
     final provider = context.watch<DunjiaProvider>();
     final bottomPadding = MediaQuery.of(context).padding.bottom;
     final screenWidth = MediaQuery.of(context).size.width;
-
-    // 🌟 網頁版限制最大寬度並居中
-    final isWeb = screenWidth > 600;
-    final maxWidth = isWeb ? 900.0 : double.infinity;
-
-    final gridWidth = isWeb ? 900.0 - 32 : screenWidth - 32;
+    // 🌟 區分手機、平板、網頁
+    final isWeb = screenWidth > 900; // 只有真正的大螢幕才視為網頁
+    final isTablet = screenWidth > 600 && screenWidth <= 900;
+    final maxWidth =
+    isWeb ? 900.0 : (isTablet ? screenWidth - 32 : double.infinity);
+    final gridWidth =
+    isWeb ? 900.0 - 32 : (isTablet ? screenWidth - 32 : screenWidth - 32);
     final cellWidth = (gridWidth - 8) / 3;
     final cellHeight = cellWidth / 0.8;
     final gridHeight = cellHeight * 3 + 8;
@@ -57,7 +59,9 @@ class HomePage extends StatelessWidget {
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                LocationSelector(onLocationSelected: provider.onLocationSelected),
+                LocationSelector(
+                  onLocationSelected: provider.onLocationSelected,
+                ),
                 const SizedBox(height: 24),
                 const Text(
                   '2. 選擇時間',
@@ -100,7 +104,10 @@ class HomePage extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       foregroundColor: Colors.blueAccent,
-                      side: const BorderSide(color: Colors.blueAccent, width: 1.5),
+                      side: const BorderSide(
+                        color: Colors.blueAccent,
+                        width: 1.5,
+                      ),
                     ),
                   ),
                 ),
@@ -113,7 +120,10 @@ class HomePage extends StatelessWidget {
                         children: [
                           CircularProgressIndicator(),
                           SizedBox(height: 10),
-                          Text('正在推演天機...', style: TextStyle(color: Colors.grey)),
+                          Text(
+                            '正在推演天機...',
+                            style: TextStyle(color: Colors.grey),
+                          ),
                         ],
                       ),
                     ),
@@ -169,31 +179,44 @@ class HomePage extends StatelessWidget {
                   const SizedBox(height: 16),
                 ],
 
-                InteractiveViewer(
-                  boundaryMargin: EdgeInsets.all(20),
-                  minScale: 0.5,
-                  maxScale: 3.0,
-                  child: SizedBox(
-                    height: gridHeight,
-                    child: GridView.builder(
-                      shrinkWrap: false,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        childAspectRatio: 0.8,
-                        crossAxisSpacing: 4,
-                        mainAxisSpacing: 4,
+                // 🌟 使用 LayoutBuilder 確保正確佈局
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final availableWidth = constraints.maxWidth;
+                    final cellWidth = (availableWidth - 8) / 3;
+                    final cellHeight = cellWidth / 0.8;
+                    final totalHeight = cellHeight * 3 + 8;
+
+                    return InteractiveViewer(
+                      boundaryMargin: const EdgeInsets.all(20),
+                      minScale: 0.5,
+                      maxScale: 3.0,
+                      child: SizedBox(
+                        height: totalHeight,
+                        child: GridView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            childAspectRatio: 0.8,
+                            crossAxisSpacing: 4,
+                            mainAxisSpacing: 4,
+                          ),
+                          itemCount: 9,
+                          itemBuilder: (context, index) {
+                            return DunjiaSingleCell(
+                              cell: provider.dunjiaCells[index],
+                            );
+                          },
+                        ),
                       ),
-                      itemCount: 9,
-                      itemBuilder: (context, index) {
-                        return DunjiaSingleCell(cell: provider.dunjiaCells[index]);
-                      },
-                    ),
-                  ),
+                    );
+                  },
                 ),
 
                 if (provider.result != null && !provider.isLoading) ...[
-                  const SizedBox(height: 20),
+                  SizedBox(height: isTablet ? 12.0 : 20.0), // 🌟 平板減少間距
                   _buildPlanetDivinationList(provider.result!.fourPillars),
                 ],
 
@@ -260,7 +283,10 @@ class HomePage extends StatelessWidget {
             ),
             const Divider(),
             const SizedBox(height: 8),
-            _buildResultItem('1. 真太陽時：', provider.formatDateTime(provider.trueSolarTime)),
+            _buildResultItem(
+              '1. 真太陽時：',
+              provider.formatDateTime(provider.trueSolarTime),
+            ),
             const SizedBox(height: 16),
             const Text(
               '2. 行星黃經與星座:',
@@ -271,34 +297,98 @@ class HomePage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: const [
-                  Expanded(flex: 2, child: Text('行星', style: TextStyle(fontWeight: FontWeight.bold))),
-                  Expanded(flex: 3, child: Text('  星座位置', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue))),
-                  Expanded(flex: 2, child: Text('黃經度數', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey))),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      '行星',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      '  星座位置',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blue,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      '黃經度數',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
             const Divider(height: 1),
             ...provider.result!.planetaryLongitudes.entries.map(
-                  (e) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  children: [
-                    Expanded(flex: 2, child: Text(e.key, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15))),
-                    Expanded(
-                      flex: 3,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(color: Colors.blue.shade50, borderRadius: BorderRadius.circular(4)),
+                  (e) {
+                // 🌟 判斷是否逆行
+                    bool isRetro = AstroCalculatorService.isRetrograde(
+                        e.key,
+                        provider.standardTime, // 直接傳入本地時間
+                        provider.currentLocation?.longitude ?? 120.0 // 新增：傳入經度
+                    );
+
+                // 🌟 組合顯示文字，如果逆行就加上 "(逆)"
+                String planetName = e.key;
+                if (isRetro) {
+                  planetName = '${e.key} (逆)';
+                }
+
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
                         child: Text(
-                          _getZodiacSign(e.value),
-                          style: const TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.bold, fontSize: 15),
+                          planetName,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                            // 🌟 逆行的行星用紅色顯示
+                            color: isRetro ? Colors.redAccent : Colors.black,
+                          ),
                         ),
                       ),
-                    ),
-                    Expanded(flex: 2, child: Text('${e.value.toStringAsFixed(2)}°', style: const TextStyle(color: Colors.grey, fontSize: 13))),
-                  ],
-                ),
-              ),
+                      Expanded(
+                        flex: 3,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            // 🌟 逆行時背景換成淡紅色
+                            color: isRetro ? Colors.red.shade50 : Colors.blue.shade50,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            AstroCalculatorService.getZodiacSign(e.value),
+                            style: TextStyle(
+                              color: isRetro ? Colors.redAccent : Colors.blueAccent,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                            '${e.value.toStringAsFixed(2)}°',
+                            style: const TextStyle(color: Colors.grey, fontSize: 13)
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ],
         ),
@@ -306,7 +396,11 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildResultItem(String label, String value, {bool isHighlight = false}) {
+  Widget _buildResultItem(
+      String label,
+      String value, {
+        bool isHighlight = false,
+      }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -375,7 +469,9 @@ class HomePage extends StatelessWidget {
       '甲辰', '乙巳', '丙午', '丁未', '戊申', '己酉', '庚戌', '辛亥', '壬子', '癸丑',
       '甲寅', '乙卯', '丙辰', '丁巳', '戊午', '己未', '庚申', '辛酉', '壬戌', '癸亥',
     ];
-    const List<String> _branches = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+    const List<String> _branches = [
+      '子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥',
+    ];
     int idx = _sixtyJiaZi.indexOf(ganZhi);
     if (idx == -1) return '戌亥';
     int xunIndex = (idx ~/ 10) * 10;
@@ -389,21 +485,17 @@ class HomePage extends StatelessWidget {
 
   String _getYangRenZhiForDisplay(String gan) {
     switch (gan) {
-      case '甲': return '卯';
-      case '丙': return '午';
-      case '庚': return '酉';
-      case '壬': return '子';
-      default: return '';
+      case '甲':
+        return '卯';
+      case '丙':
+        return '午';
+      case '庚':
+        return '酉';
+      case '壬':
+        return '子';
+      default:
+        return '';
     }
-  }
-
-  String _getZodiacSign(double degrees) {
-    const List<String> signs = [
-      '白羊', '金牛', '雙子', '巨蟹', '獅子', '處女',
-      '天秤', '天蠍', '射手', '摩羯', '水瓶', '雙魚'
-    ];
-    int signIndex = (degrees ~/ 30) % 12;
-    return signs[signIndex];
   }
 
   Widget _buildPlanetDivinationList(String fourPillars) {
@@ -449,22 +541,33 @@ class HomePage extends StatelessWidget {
 
   Color _getWangShuaiColor(String wangShuai) {
     switch (wangShuai) {
-      case '相': return Colors.red;
-      case '旺': return Colors.orange;
-      case '休': return Colors.blue;
-      case '囚': return Colors.grey;
-      case '死': return Colors.brown;
-      default: return Colors.black87;
+      case '相':
+        return Colors.red;
+      case '旺':
+        return Colors.orange;
+      case '休':
+        return Colors.blue;
+      case '囚':
+        return Colors.grey;
+      case '死':
+        return Colors.brown;
+      default:
+        return Colors.black87;
     }
   }
 
   String _getPlanetLiuQin(String planet, String dayGan) {
     int ganIndex;
-    if (['甲', '乙'].contains(dayGan)) ganIndex = 0;
-    else if (['丙', '丁'].contains(dayGan)) ganIndex = 1;
-    else if (['戊', '己'].contains(dayGan)) ganIndex = 2;
-    else if (['庚', '辛'].contains(dayGan)) ganIndex = 3;
-    else ganIndex = 4;
+    if (['甲', '乙'].contains(dayGan))
+      ganIndex = 0;
+    else if (['丙', '丁'].contains(dayGan))
+      ganIndex = 1;
+    else if (['戊', '己'].contains(dayGan))
+      ganIndex = 2;
+    else if (['庚', '辛'].contains(dayGan))
+      ganIndex = 3;
+    else
+      ganIndex = 4;
 
     const Map<String, List<String>> table1 = {
       '太陽': ['父母', '兄弟', '子孫', '妻財', '官鬼'],
@@ -484,11 +587,16 @@ class HomePage extends StatelessWidget {
 
   String _getPlanetWangShuai(String planet, String dayZhi) {
     int zhiIndex;
-    if (['亥', '子'].contains(dayZhi)) zhiIndex = 0;
-    else if (['寅', '卯'].contains(dayZhi)) zhiIndex = 1;
-    else if (['巳', '午'].contains(dayZhi)) zhiIndex = 2;
-    else if (['申', '酉'].contains(dayZhi)) zhiIndex = 3;
-    else zhiIndex = 4;
+    if (['亥', '子'].contains(dayZhi))
+      zhiIndex = 0;
+    else if (['寅', '卯'].contains(dayZhi))
+      zhiIndex = 1;
+    else if (['巳', '午'].contains(dayZhi))
+      zhiIndex = 2;
+    else if (['申', '酉'].contains(dayZhi))
+      zhiIndex = 3;
+    else
+      zhiIndex = 4;
 
     const Map<String, List<String>> table2 = {
       '太陽': ['囚', '休', '旺', '死', '相'],
