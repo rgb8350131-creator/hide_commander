@@ -20,11 +20,33 @@ class LocationModel {
     String str,
   ) {
     final parts = str.split('|');
+    // 驗證格式：必須有 4 個部分
+    if (parts.length != 4) {
+      // 格式錯誤時回傳預設值（台北）
+      return LocationModel(
+        name: '台北市',
+        latitude: 25.0330,
+        longitude: 121.5654,
+        country: '台灣',
+      );
+    }
+    // 驗證經緯度是否為有效數字
+    final latitude = double.tryParse(parts[2]);
+    final longitude = double.tryParse(parts[3]);
+    if (latitude == null || longitude == null) {
+      // 解析失敗時回傳預設值（台北）
+      return LocationModel(
+        name: '台北市',
+        latitude: 25.0330,
+        longitude: 121.5654,
+        country: '台灣',
+      );
+    }
     return LocationModel(
       country: parts[0],
       name: parts[1],
-      latitude: double.parse(parts[2]),
-      longitude: double.parse(parts[3]),
+      latitude: latitude,
+      longitude: longitude,
     );
   }
 
